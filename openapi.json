@@ -23449,7 +23449,7 @@
           "resolution_url": {
             "type": "string",
             "examples": [
-              "https://docs.rixl.com/billing/invoices"
+              "https://developers.rixl.com/en/home/billing/payment_invoice"
             ],
             "title": "resolution_url"
           },
