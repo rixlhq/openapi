@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/rixlhq/openapi/actions/workflows/trigger.yml/badge.svg)
 
-The published OpenAPI 3.1 specification for the [Rixl](https://rixl.com) platform API (`https://api.rixl.com`). Every Rixl SDK and the [API reference](https://docs.rixl.com/en/api) are generated from `openapi.yaml`.
+The published OpenAPI 3.1 specification for the [Rixl](https://rixl.com) platform API (`https://api.rixl.com`). Every Rixl SDK and the [API reference](https://developers.rixl.com/en/api) are generated from `openapi.yaml`.
 
 ## Generated, don't edit
 
@@ -28,7 +28,7 @@ To change the spec, change the protos or `gateway/docs/` and open a PR there.
 | Ruby | [rixlhq/rixl-ruby](https://github.com/rixlhq/rixl-ruby) | Unmaintained |
 | Rust | [rixlhq/rixl-rust](https://github.com/rixlhq/rixl-rust) | Unmaintained |
 
-- **Supported**: covered by the [versioning policy](https://docs.rixl.com/en/home/platform/api-documentation/versioning).
+- **Supported**: covered by the [versioning policy](https://developers.rixl.com/en/home/developer/versioning).
 - **Preview**: generated on every spec change, with no stability guarantees between releases.
 - **Unmaintained**: generation is stale and the code does not match the current API paths. Don't use these in new integrations.
 
@@ -36,9 +36,9 @@ To change the spec, change the protos or `gateway/docs/` and open a PR there.
 
 Versioning, errors, retries, idempotency and pagination are documented once, in the Rixl docs:
 
-- [Versioning and deprecation](https://docs.rixl.com/en/home/platform/api-documentation/versioning)
-- [Errors, retries and idempotency](https://docs.rixl.com/en/home/platform/api-documentation/error-handling)
-- [Pagination](https://docs.rixl.com/en/home/platform/api-documentation/pagination)
+- [Versioning and deprecation](https://developers.rixl.com/en/home/developer/versioning)
+- [Errors, retries and idempotency](https://developers.rixl.com/en/home/developer/error-handling)
+- [Pagination](https://developers.rixl.com/en/home/developer/pagination)
 
 ## Local validation
 
