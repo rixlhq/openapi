@@ -3,7 +3,7 @@
   "info": {
     "title": "Rixl Cloud API",
     "version": "1",
-    "description": "Customer-facing REST API for the Rixl platform. Provides video and image upload, processing, delivery, and analytics with edge validation of API keys (X-API-Key) and bearer tokens (Authorization).\nThe contract for this API lives in the docs: [versioning and deprecation](https://docs.rixl.com/en/home/developer/versioning), [errors, retries and idempotency](https://docs.rixl.com/en/home/developer/error-handling) and [pagination](https://docs.rixl.com/en/home/developer/pagination)."
+    "description": "Customer-facing REST API for the Rixl platform. Provides video and image upload, processing, delivery, and analytics with edge validation of API keys (X-API-Key) and bearer tokens (Authorization).\nThe contract for this API lives in the docs: [versioning and deprecation](https://developers.rixl.com/en/home/developer/versioning), [errors, retries and idempotency](https://developers.rixl.com/en/home/developer/error-handling) and [pagination](https://developers.rixl.com/en/home/developer/pagination)."
   },
   "paths": {
     "/analytics/v1/dashboard": {
