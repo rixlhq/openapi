@@ -2021,6 +2021,11 @@
                   "replace_policies": {
                     "type": "boolean",
                     "title": "replace_policies"
+                  },
+                  "retire_previous_secret": {
+                    "type": "boolean",
+                    "title": "retire_previous_secret",
+                    "description": "Stop accepting the previous secret now instead of at its overlap deadline. No-op when no overlap is active."
                   }
                 },
                 "title": "UpdateApiKeyRequest",
@@ -2081,6 +2086,40 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "overlap_seconds": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "examples": [
+                      "86400"
+                    ],
+                    "title": "overlap_seconds",
+                    "maximum": 604800,
+                    "minimum": 300,
+                    "format": "int32",
+                    "description": "Stage the rotation: keep the current secret working for this many seconds (300 to 604800). Rejected while an overlap is already active. Omit to replace the secret immediately."
+                  },
+                  "replace_pending": {
+                    "type": "boolean",
+                    "title": "replace_pending",
+                    "description": "During an active overlap, replace the new secret with a fresh one. The previous secret and its deadline are unchanged."
+                  }
+                },
+                "title": "RotateApiKeyRequest",
+                "additionalProperties": false,
+                "description": "An empty body replaces the secret immediately and every earlier secret stops\n working. overlap_seconds stages the rotation instead: the current secret keeps\n working until the deadline, and staging again while an overlap is active fails.\n replace_pending reissues the new secret during an active overlap without\n moving or extending the previous secret's deadline.\nrotate_api_key.single_mode // overlap_seconds and replace_pending are mutually exclusive\n"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "default": {
             "$ref": "#/components/responses/Error"
@@ -6206,6 +6245,30 @@
         }
       }
     },
+    "/billing/v1/entitlements": {
+      "get": {
+        "tags": [
+          "Plans"
+        ],
+        "summary": "GetEntitlements",
+        "operationId": "billing.v1.PlanService.GetEntitlements",
+        "responses": {
+          "default": {
+            "$ref": "#/components/responses/Error"
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/billing.v1.PlanEntitlements"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/billing/v1/plans": {
       "get": {
         "tags": [
@@ -7599,6 +7662,57 @@
         }
       }
     },
+    "/media/v1/projects/{project_id}/images/{image_id}/upload/renew": {
+      "post": {
+        "tags": [
+          "Images"
+        ],
+        "summary": "RenewImageUpload",
+        "description": "RenewImageUpload issues a new upload URL for an image whose earlier URL\n expired or was interrupted. The image and object key are unchanged.",
+        "operationId": "images.v1.ImageService.RenewImageUpload",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "examples": [
+                "Bq4y3QB38S"
+              ],
+              "title": "project_id"
+            }
+          },
+          {
+            "name": "image_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "examples": [
+                "LmNoPqR678"
+              ],
+              "title": "image_id"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "$ref": "#/components/responses/Error"
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/images.v1.ImageUpload"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/media/v1/projects/{project_id}/images/{image_id}/visibility": {
       "patch": {
         "tags": [
@@ -8627,6 +8741,57 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/google.protobuf.Empty"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/posts/v1/projects/{project_id}/posts/{post_id}/upload/renew": {
+      "post": {
+        "tags": [
+          "Posts"
+        ],
+        "summary": "RenewPostUpload",
+        "description": "RenewPostUpload issues new upload URLs for a post whose earlier URLs\n expired or were interrupted. The post, its media and object keys are unchanged.",
+        "operationId": "posts.v1.PostService.RenewPostUpload",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "examples": [
+                "Bq4y3QB38S"
+              ],
+              "title": "project_id"
+            }
+          },
+          {
+            "name": "post_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "examples": [
+                "Mn0bVc9xZ8"
+              ],
+              "title": "post_id"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "$ref": "#/components/responses/Error"
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/posts.v1.PostUpload"
                 }
               }
             }
@@ -10255,6 +10420,77 @@
         }
       }
     },
+    "/media/v1/projects/{project_id}/videos/{video_id}/subtitles/generate": {
+      "post": {
+        "tags": [
+          "Subtitles"
+        ],
+        "summary": "GenerateSubtitles",
+        "operationId": "videos.v1.SubtitleService.GenerateSubtitles",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "examples": [
+                "Bq4y3QB38S"
+              ],
+              "title": "project_id"
+            }
+          },
+          {
+            "name": "video_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "examples": [
+                "FpzVPNx1cG"
+              ],
+              "title": "video_id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "language_code": {
+                    "type": "string",
+                    "examples": [
+                      "en"
+                    ],
+                    "title": "language_code"
+                  }
+                },
+                "title": "GenerateSubtitlesRequest",
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "default": {
+            "$ref": "#/components/responses/Error"
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/google.protobuf.Empty"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/media/v1/projects/{project_id}/videos/{video_id}/subtitles/language/{language_code}": {
       "delete": {
         "tags": [
@@ -10300,6 +10536,84 @@
             }
           }
         ],
+        "responses": {
+          "default": {
+            "$ref": "#/components/responses/Error"
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/google.protobuf.Empty"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/media/v1/projects/{project_id}/videos/{video_id}/subtitles/translate": {
+      "post": {
+        "tags": [
+          "Subtitles"
+        ],
+        "summary": "GenerateSubtitleTranslations",
+        "operationId": "videos.v1.SubtitleService.GenerateSubtitleTranslations",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "examples": [
+                "Bq4y3QB38S"
+              ],
+              "title": "project_id"
+            }
+          },
+          {
+            "name": "video_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "examples": [
+                "FpzVPNx1cG"
+              ],
+              "title": "video_id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "source_subtitle_id": {
+                    "type": "string",
+                    "examples": [
+                      "Z9Y8X7W6V5"
+                    ],
+                    "title": "source_subtitle_id"
+                  },
+                  "target_languages": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "title": "target_languages"
+                  }
+                },
+                "title": "GenerateSubtitleTranslationsRequest",
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "default": {
             "$ref": "#/components/responses/Error"
@@ -10701,6 +11015,57 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/google.protobuf.Empty"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/media/v1/projects/{project_id}/videos/{video_id}/upload/renew": {
+      "post": {
+        "tags": [
+          "Videos"
+        ],
+        "summary": "RenewVideoUpload",
+        "description": "RenewVideoUpload issues new upload URLs for a video whose earlier URLs\n expired or were interrupted. The video, poster and object keys are unchanged.",
+        "operationId": "videos.v1.VideoService.RenewVideoUpload",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "examples": [
+                "Bq4y3QB38S"
+              ],
+              "title": "project_id"
+            }
+          },
+          {
+            "name": "video_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "examples": [
+                "FpzVPNx1cG"
+              ],
+              "title": "video_id"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "$ref": "#/components/responses/Error"
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/videos.v1.VideoUpload"
                 }
               }
             }
@@ -14781,6 +15146,27 @@
               ]
             },
             "title": "permissions"
+          },
+          "previous_secret_expires_at": {
+            "examples": [
+              "2026-01-16T10:30:00Z"
+            ],
+            "title": "previous_secret_expires_at",
+            "description": "When the previous secret stops working. Unset unless a staged rotation overlap is active.",
+            "$ref": "#/components/schemas/google.protobuf.Timestamp"
+          },
+          "secret_rotated_at": {
+            "examples": [
+              "2026-01-15T10:30:00Z"
+            ],
+            "title": "secret_rotated_at",
+            "description": "When the current secret was issued by a rotation. Unset if the key was never rotated.",
+            "$ref": "#/components/schemas/google.protobuf.Timestamp"
+          },
+          "secret_state": {
+            "title": "secret_state",
+            "description": "Whether only the current secret is valid, or the previous secret is also valid until previous_secret_expires_at.",
+            "$ref": "#/components/schemas/apikeys.v1.SecretState"
           }
         },
         "title": "ApiKey",
@@ -14950,13 +15336,33 @@
             ],
             "title": "key_id",
             "pattern": "^[0-9A-Za-z]+$"
+          },
+          "overlap_seconds": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "examples": [
+              "86400"
+            ],
+            "title": "overlap_seconds",
+            "maximum": 604800,
+            "minimum": 300,
+            "format": "int32",
+            "description": "Stage the rotation: keep the current secret working for this many seconds (300 to 604800). Rejected while an overlap is already active. Omit to replace the secret immediately."
+          },
+          "replace_pending": {
+            "type": "boolean",
+            "title": "replace_pending",
+            "description": "During an active overlap, replace the new secret with a fresh one. The previous secret and its deadline are unchanged."
           }
         },
         "title": "RotateApiKeyRequest",
         "required": [
           "key_id"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "description": "An empty body replaces the secret immediately and every earlier secret stops\n working. overlap_seconds stages the rotation instead: the current secret keeps\n working until the deadline, and staging again while an overlap is active fails.\n replace_pending reissues the new secret during an active overlap without\n moving or extending the previous secret's deadline.\nrotate_api_key.single_mode // overlap_seconds and replace_pending are mutually exclusive\n"
       },
       "apikeys.v1.RotateApiKeyResponse": {
         "type": "object",
@@ -14968,6 +15374,15 @@
         },
         "title": "RotateApiKeyResponse",
         "additionalProperties": false
+      },
+      "apikeys.v1.SecretState": {
+        "type": "string",
+        "title": "SecretState",
+        "enum": [
+          "SECRET_STATE_UNSPECIFIED",
+          "SECRET_STATE_SINGLE",
+          "SECRET_STATE_OVERLAP"
+        ]
       },
       "apikeys.v1.UpdateApiKeyRequest": {
         "type": "object",
@@ -15032,6 +15447,11 @@
           "replace_policies": {
             "type": "boolean",
             "title": "replace_policies"
+          },
+          "retire_previous_secret": {
+            "type": "boolean",
+            "title": "retire_previous_secret",
+            "description": "Stop accepting the previous secret now instead of at its overlap deadline. No-op when no overlap is active."
           }
         },
         "title": "UpdateApiKeyRequest",
@@ -15150,57 +15570,6 @@
         },
         "title": "AddEmailRequest",
         "additionalProperties": false
-      },
-      "auth.v1.ApplyOrgLifecycleRequest": {
-        "type": "object",
-        "properties": {
-          "org_id": {
-            "type": "string",
-            "title": "org_id"
-          },
-          "state": {
-            "title": "state",
-            "$ref": "#/components/schemas/auth.v1.OrganizationState"
-          },
-          "lifecycle_version": {
-            "type": "string",
-            "title": "lifecycle_version",
-            "format": "int64"
-          },
-          "purge_after": {
-            "title": "purge_after",
-            "$ref": "#/components/schemas/google.protobuf.Timestamp"
-          },
-          "reservation_id": {
-            "type": "string",
-            "title": "reservation_id",
-            "description": "Set for api when the transition was prepared by billing."
-          }
-        },
-        "title": "ApplyOrgLifecycleRequest",
-        "additionalProperties": false
-      },
-      "auth.v1.ApplyOrgLifecycleResponse": {
-        "type": "object",
-        "properties": {
-          "status": {
-            "title": "status",
-            "$ref": "#/components/schemas/auth.v1.ApplyOrgLifecycleResponse.Status"
-          }
-        },
-        "title": "ApplyOrgLifecycleResponse",
-        "additionalProperties": false
-      },
-      "auth.v1.ApplyOrgLifecycleResponse.Status": {
-        "type": "string",
-        "title": "Status",
-        "enum": [
-          "STATUS_UNSPECIFIED",
-          "STATUS_APPLIED",
-          "STATUS_IGNORED_STALE",
-          "STATUS_IN_PROGRESS",
-          "STATUS_DONE"
-        ]
       },
       "auth.v1.AttachPolicyRequest": {
         "type": "object",
@@ -15629,33 +15998,6 @@
         "title": "GetOrganizationRequest",
         "additionalProperties": false
       },
-      "auth.v1.GetOrganizationStateRequest": {
-        "type": "object",
-        "properties": {
-          "org_id": {
-            "type": "string",
-            "title": "org_id"
-          }
-        },
-        "title": "GetOrganizationStateRequest",
-        "additionalProperties": false
-      },
-      "auth.v1.GetOrganizationStateResponse": {
-        "type": "object",
-        "properties": {
-          "state": {
-            "title": "state",
-            "$ref": "#/components/schemas/auth.v1.OrganizationState"
-          },
-          "lifecycle_version": {
-            "type": "string",
-            "title": "lifecycle_version",
-            "format": "int64"
-          }
-        },
-        "title": "GetOrganizationStateResponse",
-        "additionalProperties": false
-      },
       "auth.v1.GetUserDeletionPreviewRequest": {
         "type": "object",
         "properties": {
@@ -15761,25 +16103,6 @@
           }
         },
         "title": "InitiateEmailChangeRequest",
-        "additionalProperties": false
-      },
-      "auth.v1.InternalOrgIdsRequest": {
-        "type": "object",
-        "title": "InternalOrgIdsRequest",
-        "additionalProperties": false
-      },
-      "auth.v1.InternalOrgIdsResponse": {
-        "type": "object",
-        "properties": {
-          "org_ids": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "title": "org_ids"
-          }
-        },
-        "title": "InternalOrgIdsResponse",
         "additionalProperties": false
       },
       "auth.v1.Invitation": {
@@ -17096,68 +17419,6 @@
         "title": "PolicyRequest",
         "additionalProperties": false
       },
-      "auth.v1.RecentUser": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "title": "id"
-          },
-          "email": {
-            "type": "string",
-            "title": "email"
-          },
-          "first_name": {
-            "type": "string",
-            "title": "first_name"
-          },
-          "last_name": {
-            "type": "string",
-            "title": "last_name"
-          },
-          "email_verified": {
-            "type": "boolean",
-            "title": "email_verified"
-          },
-          "created_at": {
-            "title": "created_at",
-            "$ref": "#/components/schemas/google.protobuf.Timestamp"
-          },
-          "last_login_at": {
-            "title": "last_login_at",
-            "$ref": "#/components/schemas/google.protobuf.Timestamp"
-          }
-        },
-        "title": "RecentUser",
-        "additionalProperties": false
-      },
-      "auth.v1.RecentUsersRequest": {
-        "type": "object",
-        "properties": {
-          "limit": {
-            "type": "integer",
-            "title": "limit",
-            "format": "int32",
-            "description": "Maximum users to return; clamped server-side."
-          }
-        },
-        "title": "RecentUsersRequest",
-        "additionalProperties": false
-      },
-      "auth.v1.RecentUsersResponse": {
-        "type": "object",
-        "properties": {
-          "users": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/auth.v1.RecentUser"
-            },
-            "title": "users"
-          }
-        },
-        "title": "RecentUsersResponse",
-        "additionalProperties": false
-      },
       "auth.v1.RefreshTokenRequest": {
         "type": "object",
         "properties": {
@@ -17454,46 +17715,6 @@
         "title": "ResolveIdentityPermissionsResponse",
         "additionalProperties": false
       },
-      "auth.v1.RetentionPoint": {
-        "type": "object",
-        "properties": {
-          "days": {
-            "type": "integer",
-            "title": "days",
-            "format": "int32"
-          },
-          "cohort": {
-            "type": "string",
-            "title": "cohort",
-            "format": "int64"
-          },
-          "retained": {
-            "type": "string",
-            "title": "retained",
-            "format": "int64"
-          },
-          "rate": {
-            "oneOf": [
-              {
-                "type": "number",
-                "format": "double"
-              },
-              {
-                "type": "string",
-                "enum": [
-                  "NaN",
-                  "Infinity",
-                  "-Infinity"
-                ]
-              }
-            ],
-            "title": "rate"
-          }
-        },
-        "title": "RetentionPoint",
-        "additionalProperties": false,
-        "description": "Share of a registration cohort that logged in at least `days` after signup."
-      },
       "auth.v1.RevokeInvitationRequest": {
         "type": "object",
         "properties": {
@@ -17713,22 +17934,6 @@
           }
         },
         "title": "SignIn",
-        "additionalProperties": false
-      },
-      "auth.v1.SignupDay": {
-        "type": "object",
-        "properties": {
-          "day": {
-            "title": "day",
-            "$ref": "#/components/schemas/google.protobuf.Timestamp"
-          },
-          "count": {
-            "type": "string",
-            "title": "count",
-            "format": "int64"
-          }
-        },
-        "title": "SignupDay",
         "additionalProperties": false
       },
       "auth.v1.SuggestJoinSetting": {
@@ -18112,73 +18317,6 @@
         },
         "title": "UserRequest",
         "additionalProperties": false
-      },
-      "auth.v1.UserStatsRequest": {
-        "type": "object",
-        "title": "UserStatsRequest",
-        "additionalProperties": false
-      },
-      "auth.v1.UserStatsResponse": {
-        "type": "object",
-        "properties": {
-          "total_users": {
-            "type": "string",
-            "title": "total_users",
-            "format": "int64"
-          },
-          "total_orgs": {
-            "type": "string",
-            "title": "total_orgs",
-            "format": "int64"
-          },
-          "registered_today": {
-            "type": "string",
-            "title": "registered_today",
-            "format": "int64"
-          },
-          "registered_7d": {
-            "type": "string",
-            "title": "registered_7d",
-            "format": "int64"
-          },
-          "registered_30d": {
-            "type": "string",
-            "title": "registered_30d",
-            "format": "int64"
-          },
-          "active_24h": {
-            "type": "string",
-            "title": "active_24h",
-            "format": "int64"
-          },
-          "active_7d": {
-            "type": "string",
-            "title": "active_7d",
-            "format": "int64"
-          },
-          "active_30d": {
-            "type": "string",
-            "title": "active_30d",
-            "format": "int64"
-          },
-          "signups": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/auth.v1.SignupDay"
-            },
-            "title": "signups"
-          },
-          "retention": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/auth.v1.RetentionPoint"
-            },
-            "title": "retention"
-          }
-        },
-        "title": "UserStatsResponse",
-        "additionalProperties": false,
-        "description": "Aggregate user metrics for the platform."
       },
       "auth.v1.VerificationSentResponse": {
         "type": "object",
@@ -19024,6 +19162,11 @@
         "title": "GetBillingConfigRequest",
         "additionalProperties": false
       },
+      "billing.v1.GetEntitlementsRequest": {
+        "type": "object",
+        "title": "GetEntitlementsRequest",
+        "additionalProperties": false
+      },
       "billing.v1.GetPaymentMethodFromPaymentIntentRequest": {
         "type": "object",
         "properties": {
@@ -19159,6 +19302,10 @@
           "is_public": {
             "type": "boolean",
             "title": "is_public"
+          },
+          "entitlements": {
+            "title": "entitlements",
+            "$ref": "#/components/schemas/billing.v1.PlanEntitlements"
           }
         },
         "title": "GetPlanResponse",
@@ -19681,9 +19828,82 @@
           "is_public": {
             "type": "boolean",
             "title": "is_public"
+          },
+          "entitlements": {
+            "title": "entitlements",
+            "$ref": "#/components/schemas/billing.v1.PlanEntitlements"
           }
         },
         "title": "Plan",
+        "additionalProperties": false
+      },
+      "billing.v1.PlanEntitlements": {
+        "type": "object",
+        "properties": {
+          "custom_domain": {
+            "type": "boolean",
+            "title": "custom_domain"
+          },
+          "verified_domain": {
+            "type": "boolean",
+            "title": "verified_domain"
+          },
+          "support_cases": {
+            "type": "boolean",
+            "title": "support_cases"
+          },
+          "support_chat": {
+            "type": "boolean",
+            "title": "support_chat"
+          },
+          "limits": {
+            "title": "limits",
+            "$ref": "#/components/schemas/billing.v1.PlanLimits"
+          }
+        },
+        "title": "PlanEntitlements",
+        "additionalProperties": false
+      },
+      "billing.v1.PlanLimits": {
+        "type": "object",
+        "properties": {
+          "max_projects": {
+            "type": "integer",
+            "title": "max_projects",
+            "format": "int32"
+          },
+          "max_videos": {
+            "type": "integer",
+            "title": "max_videos",
+            "format": "int32"
+          },
+          "max_images": {
+            "type": "integer",
+            "title": "max_images",
+            "format": "int32"
+          },
+          "max_team_members": {
+            "type": "integer",
+            "title": "max_team_members",
+            "format": "int32"
+          },
+          "storage_bytes": {
+            "type": "string",
+            "title": "storage_bytes",
+            "format": "int64"
+          },
+          "bandwidth_bytes": {
+            "type": "string",
+            "title": "bandwidth_bytes",
+            "format": "int64"
+          },
+          "api_requests_per_month": {
+            "type": "integer",
+            "title": "api_requests_per_month",
+            "format": "int32"
+          }
+        },
+        "title": "PlanLimits",
         "additionalProperties": false
       },
       "billing.v1.PlanTaxCalculationResponse": {
@@ -21578,6 +21798,27 @@
         "title": "MarkImageProcessedRequest",
         "additionalProperties": false
       },
+      "images.v1.RenewImageUploadRequest": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "examples": [
+              "Bq4y3QB38S"
+            ],
+            "title": "project_id"
+          },
+          "image_id": {
+            "type": "string",
+            "examples": [
+              "LmNoPqR678"
+            ],
+            "title": "image_id"
+          }
+        },
+        "title": "RenewImageUploadRequest",
+        "additionalProperties": false
+      },
       "images.v1.TakeUnprocessedImageRequest": {
         "type": "object",
         "title": "TakeUnprocessedImageRequest",
@@ -21707,9 +21948,29 @@
           "format": {
             "type": "string",
             "title": "format"
+          },
+          "s3_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "s3_path",
+            "description": "Key of the processed object. When set, the file is moved to it."
           }
         },
         "title": "UpdateProcessedImageDataRequest",
+        "additionalProperties": false
+      },
+      "images.v1.UpdateProcessedImageDataResponse": {
+        "type": "object",
+        "properties": {
+          "s3_path": {
+            "type": "string",
+            "title": "s3_path",
+            "description": "The file's key after the update. The caller may remove the original only when this is the processed object."
+          }
+        },
+        "title": "UpdateProcessedImageDataResponse",
         "additionalProperties": false
       },
       "platformauth.v1.ExchangeAPIKeyRequest": {
@@ -22190,6 +22451,27 @@
           }
         },
         "title": "PostUpload",
+        "additionalProperties": false
+      },
+      "posts.v1.RenewPostUploadRequest": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "examples": [
+              "Bq4y3QB38S"
+            ],
+            "title": "project_id"
+          },
+          "post_id": {
+            "type": "string",
+            "examples": [
+              "Mn0bVc9xZ8"
+            ],
+            "title": "post_id"
+          }
+        },
+        "title": "RenewPostUploadRequest",
         "additionalProperties": false
       },
       "project.v1.CreateProjectRequest": {
@@ -23183,43 +23465,6 @@
         "title": "Topic",
         "additionalProperties": false
       },
-      "upload.v1.ReceiveStorageEventRequest": {
-        "type": "object",
-        "properties": {
-          "bucket": {
-            "type": "string",
-            "title": "bucket",
-            "minLength": 1
-          },
-          "object_key": {
-            "type": "string",
-            "title": "object_key",
-            "minLength": 1
-          },
-          "object_size": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "title": "object_size",
-            "format": "int64",
-            "description": "int64.gte = 0\n"
-          }
-        },
-        "title": "ReceiveStorageEventRequest",
-        "additionalProperties": false
-      },
-      "upload.v1.ReceiveStorageEventResponse": {
-        "type": "object",
-        "properties": {
-          "status": {
-            "type": "string",
-            "title": "status"
-          }
-        },
-        "title": "ReceiveStorageEventResponse",
-        "additionalProperties": false
-      },
       "videos.v1.AudioTrack": {
         "type": "object",
         "properties": {
@@ -23280,49 +23525,6 @@
           }
         },
         "title": "Chapter",
-        "additionalProperties": false
-      },
-      "videos.v1.ClearVideoRepackageRequest": {
-        "type": "object",
-        "properties": {
-          "video_id": {
-            "type": "string",
-            "title": "video_id",
-            "minLength": 1
-          },
-          "requested_at": {
-            "title": "requested_at",
-            "$ref": "#/components/schemas/google.protobuf.Timestamp"
-          }
-        },
-        "title": "ClearVideoRepackageRequest",
-        "additionalProperties": false,
-        "description": "Field 1 matches VideoIdRequest. Without requested_at the flag is cleared\n unconditionally; with it, only if no newer repackage request arrived."
-      },
-      "videos.v1.ConversionGetVideoRequest": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "title": "id",
-            "minLength": 1
-          }
-        },
-        "title": "ConversionGetVideoRequest",
-        "additionalProperties": false
-      },
-      "videos.v1.CreateRenditionsRequest": {
-        "type": "object",
-        "properties": {
-          "renditions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/videos.v1.RenditionInput"
-            },
-            "title": "renditions"
-          }
-        },
-        "title": "CreateRenditionsRequest",
         "additionalProperties": false
       },
       "videos.v1.CreateTrackUploadRequest": {
@@ -23531,52 +23733,67 @@
         "title": "DeleteVideoRequest",
         "additionalProperties": false
       },
-      "videos.v1.File": {
+      "videos.v1.GenerateSubtitleTranslationsRequest": {
         "type": "object",
         "properties": {
-          "id": {
-            "type": "string",
-            "title": "id"
-          },
           "project_id": {
             "type": "string",
+            "examples": [
+              "Bq4y3QB38S"
+            ],
             "title": "project_id"
           },
-          "format": {
+          "video_id": {
             "type": "string",
-            "title": "format"
+            "examples": [
+              "FpzVPNx1cG"
+            ],
+            "title": "video_id"
           },
-          "s3_path": {
+          "source_subtitle_id": {
             "type": "string",
-            "title": "s3_path"
+            "examples": [
+              "Z9Y8X7W6V5"
+            ],
+            "title": "source_subtitle_id"
           },
-          "name": {
-            "type": "string",
-            "title": "name"
-          },
-          "size": {
-            "type": "string",
-            "title": "size",
-            "format": "int64"
-          },
-          "status": {
-            "type": "string",
-            "title": "status"
+          "target_languages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "target_languages"
           }
         },
-        "title": "File",
+        "title": "GenerateSubtitleTranslationsRequest",
         "additionalProperties": false
       },
-      "videos.v1.FileIdRequest": {
+      "videos.v1.GenerateSubtitlesRequest": {
         "type": "object",
         "properties": {
-          "id": {
+          "project_id": {
             "type": "string",
-            "title": "id",
-            "minLength": 1
+            "examples": [
+              "Bq4y3QB38S"
+            ],
+            "title": "project_id"
+          },
+          "video_id": {
+            "type": "string",
+            "examples": [
+              "FpzVPNx1cG"
+            ],
+            "title": "video_id"
+          },
+          "language_code": {
+            "type": "string",
+            "examples": [
+              "en"
+            ],
+            "title": "language_code"
           }
         },
-        "title": "FileIdRequest",
+        "title": "GenerateSubtitlesRequest",
         "additionalProperties": false
       },
       "videos.v1.GetVideoChaptersRequest": {
@@ -23802,241 +24019,26 @@
         "title": "ListVideosResponse",
         "additionalProperties": false
       },
-      "videos.v1.MarkVideoFailedRequest": {
+      "videos.v1.RenewVideoUploadRequest": {
         "type": "object",
         "properties": {
-          "file_id": {
-            "type": "string",
-            "title": "file_id",
-            "minLength": 1
-          }
-        },
-        "title": "MarkVideoFailedRequest",
-        "additionalProperties": false
-      },
-      "videos.v1.MarkVideoProcessedRequest": {
-        "type": "object",
-        "properties": {
-          "file_id": {
-            "type": "string",
-            "title": "file_id",
-            "minLength": 1
-          },
-          "size": {
+          "project_id": {
             "type": "string",
             "examples": [
-              "104857600"
+              "Bq4y3QB38S"
             ],
-            "title": "size",
-            "format": "int64"
-          }
-        },
-        "title": "MarkVideoProcessedRequest",
-        "additionalProperties": false
-      },
-      "videos.v1.Rendition": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "title": "id"
+            "title": "project_id"
           },
           "video_id": {
             "type": "string",
+            "examples": [
+              "FpzVPNx1cG"
+            ],
             "title": "video_id"
-          },
-          "resolution": {
-            "type": "string",
-            "title": "resolution"
-          },
-          "resolution_value": {
-            "type": "string",
-            "title": "resolution_value"
-          },
-          "fps": {
-            "oneOf": [
-              {
-                "type": "number",
-                "format": "double"
-              },
-              {
-                "type": "string",
-                "enum": [
-                  "NaN",
-                  "Infinity",
-                  "-Infinity"
-                ]
-              }
-            ],
-            "title": "fps"
-          },
-          "hdr": {
-            "type": "boolean",
-            "title": "hdr"
-          },
-          "status": {
-            "type": "string",
-            "title": "status"
-          },
-          "bitrate": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "title": "bitrate"
-          },
-          "codec": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "title": "codec"
-          },
-          "s3_path": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "title": "s3_path"
-          },
-          "m3u8_url": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "title": "m3u8_url"
-          },
-          "dash_url": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "title": "dash_url"
-          },
-          "error_message": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "title": "error_message"
-          },
-          "is_lowest_resolution": {
-            "type": "boolean",
-            "title": "is_lowest_resolution"
-          },
-          "retry_count": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "title": "retry_count",
-            "format": "int32"
           }
         },
-        "title": "Rendition",
+        "title": "RenewVideoUploadRequest",
         "additionalProperties": false
-      },
-      "videos.v1.RenditionInput": {
-        "type": "object",
-        "properties": {
-          "video_id": {
-            "type": "string",
-            "title": "video_id",
-            "minLength": 1
-          },
-          "resolution": {
-            "type": "string",
-            "title": "resolution"
-          },
-          "resolution_value": {
-            "type": "string",
-            "title": "resolution_value"
-          },
-          "fps": {
-            "oneOf": [
-              {
-                "type": "number",
-                "format": "double"
-              },
-              {
-                "type": "string",
-                "enum": [
-                  "NaN",
-                  "Infinity",
-                  "-Infinity"
-                ]
-              }
-            ],
-            "title": "fps"
-          },
-          "hdr": {
-            "type": "boolean",
-            "title": "hdr"
-          },
-          "status": {
-            "type": "string",
-            "title": "status"
-          },
-          "bitrate": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "title": "bitrate"
-          },
-          "codec": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "title": "codec"
-          },
-          "is_lowest_resolution": {
-            "type": "boolean",
-            "title": "is_lowest_resolution"
-          }
-        },
-        "title": "RenditionInput",
-        "additionalProperties": false,
-        "description": "A single rendition to create; CreateRenditionsRequest carries a batch."
-      },
-      "videos.v1.RenditionList": {
-        "type": "object",
-        "properties": {
-          "renditions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/videos.v1.Rendition"
-            },
-            "title": "renditions"
-          }
-        },
-        "title": "RenditionList",
-        "additionalProperties": false
-      },
-      "videos.v1.RepackageRequestList": {
-        "type": "object",
-        "properties": {
-          "ids": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "title": "ids"
-          },
-          "requested_at": {
-            "type": "object",
-            "title": "requested_at",
-            "additionalProperties": {
-              "title": "value",
-              "$ref": "#/components/schemas/google.protobuf.Timestamp"
-            },
-            "description": "repackage_requested_at observed per video id; pass it back to ClearVideoRepackage."
-          }
-        },
-        "title": "RepackageRequestList",
-        "additionalProperties": false,
-        "description": "Field 1 matches VideoIdList so older processors keep decoding ids."
       },
       "videos.v1.Subtitle": {
         "type": "object",
@@ -24076,58 +24078,21 @@
           "vtt_path": {
             "type": "string",
             "title": "vtt_path"
+          },
+          "has_word_timing": {
+            "type": "boolean",
+            "title": "has_word_timing"
+          },
+          "words_path": {
+            "type": "string",
+            "title": "words_path"
+          },
+          "karaoke_vtt_path": {
+            "type": "string",
+            "title": "karaoke_vtt_path"
           }
         },
         "title": "Subtitle",
-        "additionalProperties": false
-      },
-      "videos.v1.SubtitleRow": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "title": "id"
-          },
-          "video_id": {
-            "type": "string",
-            "title": "video_id"
-          },
-          "language_code": {
-            "type": "string",
-            "title": "language_code"
-          },
-          "label": {
-            "type": "string",
-            "title": "label"
-          },
-          "s3_path": {
-            "type": "string",
-            "title": "s3_path"
-          },
-          "vtt_path": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "title": "vtt_path"
-          }
-        },
-        "title": "SubtitleRow",
-        "additionalProperties": false,
-        "description": "We mirrored sqlc GetVideoSubtitlesRow fields consumed by the packager."
-      },
-      "videos.v1.SubtitleRowList": {
-        "type": "object",
-        "properties": {
-          "subtitles": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/videos.v1.SubtitleRow"
-            },
-            "title": "subtitles"
-          }
-        },
-        "title": "SubtitleRowList",
         "additionalProperties": false
       },
       "videos.v1.TrackUpload": {
@@ -24217,109 +24182,6 @@
         "title": "TrackUploadTarget",
         "additionalProperties": false
       },
-      "videos.v1.UpdateFileForHLSRequest": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "title": "id",
-            "minLength": 1
-          },
-          "s3_path": {
-            "type": "string",
-            "title": "s3_path",
-            "minLength": 1
-          }
-        },
-        "title": "UpdateFileForHLSRequest",
-        "additionalProperties": false
-      },
-      "videos.v1.UpdateFileStatusRequest": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "title": "id",
-            "minLength": 1
-          },
-          "status": {
-            "type": "string",
-            "title": "status",
-            "minLength": 1
-          }
-        },
-        "title": "UpdateFileStatusRequest",
-        "additionalProperties": false
-      },
-      "videos.v1.UpdateRenditionErrorRequest": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "title": "id",
-            "minLength": 1
-          },
-          "error_message": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "title": "error_message"
-          }
-        },
-        "title": "UpdateRenditionErrorRequest",
-        "additionalProperties": false
-      },
-      "videos.v1.UpdateRenditionPathsRequest": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "title": "id",
-            "minLength": 1
-          },
-          "s3_path": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "title": "s3_path"
-          },
-          "m3u8_url": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "title": "m3u8_url"
-          },
-          "dash_url": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "title": "dash_url"
-          }
-        },
-        "title": "UpdateRenditionPathsRequest",
-        "additionalProperties": false
-      },
-      "videos.v1.UpdateRenditionStatusRequest": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "title": "id",
-            "minLength": 1
-          },
-          "status": {
-            "type": "string",
-            "title": "status",
-            "minLength": 1
-          }
-        },
-        "title": "UpdateRenditionStatusRequest",
-        "additionalProperties": false
-      },
       "videos.v1.UpdateVideoChaptersRequest": {
         "type": "object",
         "properties": {
@@ -24346,62 +24208,6 @@
           }
         },
         "title": "UpdateVideoChaptersRequest",
-        "additionalProperties": false
-      },
-      "videos.v1.UpdateVideoDataRequest": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "title": "id",
-            "minLength": 1
-          },
-          "duration": {
-            "oneOf": [
-              {
-                "type": "number",
-                "format": "double"
-              },
-              {
-                "type": "string",
-                "enum": [
-                  "NaN",
-                  "Infinity",
-                  "-Infinity"
-                ]
-              }
-            ],
-            "title": "duration"
-          },
-          "width": {
-            "type": "integer",
-            "title": "width",
-            "format": "int32"
-          },
-          "height": {
-            "type": "integer",
-            "title": "height",
-            "format": "int32"
-          },
-          "codec": {
-            "type": "string",
-            "title": "codec"
-          },
-          "bitrate": {
-            "type": "integer",
-            "title": "bitrate",
-            "format": "int32"
-          },
-          "framerate": {
-            "type": "string",
-            "title": "framerate"
-          },
-          "hdr": {
-            "type": "boolean",
-            "title": "hdr"
-          }
-        },
-        "title": "UpdateVideoDataRequest",
         "additionalProperties": false
       },
       "videos.v1.UpdateVideoVisibilityRequest": {
@@ -24591,99 +24397,6 @@
         "title": "VideoChapters",
         "additionalProperties": false
       },
-      "videos.v1.VideoIdList": {
-        "type": "object",
-        "properties": {
-          "ids": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "title": "ids"
-          }
-        },
-        "title": "VideoIdList",
-        "additionalProperties": false
-      },
-      "videos.v1.VideoIdRequest": {
-        "type": "object",
-        "properties": {
-          "video_id": {
-            "type": "string",
-            "title": "video_id",
-            "minLength": 1
-          }
-        },
-        "title": "VideoIdRequest",
-        "additionalProperties": false
-      },
-      "videos.v1.VideoRecord": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "title": "id"
-          },
-          "poster_id": {
-            "type": "string",
-            "title": "poster_id"
-          },
-          "duration": {
-            "oneOf": [
-              {
-                "type": "number",
-                "format": "double"
-              },
-              {
-                "type": "string",
-                "enum": [
-                  "NaN",
-                  "Infinity",
-                  "-Infinity"
-                ]
-              }
-            ],
-            "title": "duration"
-          },
-          "width": {
-            "type": "integer",
-            "title": "width",
-            "format": "int32"
-          },
-          "height": {
-            "type": "integer",
-            "title": "height",
-            "format": "int32"
-          },
-          "codec": {
-            "type": "string",
-            "title": "codec"
-          },
-          "bitrate": {
-            "type": "integer",
-            "title": "bitrate",
-            "format": "int32"
-          },
-          "framerate": {
-            "type": "string",
-            "title": "framerate"
-          },
-          "hdr": {
-            "type": "boolean",
-            "title": "hdr"
-          },
-          "video_quality": {
-            "type": "string",
-            "title": "video_quality"
-          },
-          "in_feed": {
-            "type": "boolean",
-            "title": "in_feed"
-          }
-        },
-        "title": "VideoRecord",
-        "additionalProperties": false
-      },
       "videos.v1.VideoScopeRequest": {
         "type": "object",
         "properties": {
@@ -24745,22 +24458,8 @@
           }
         },
         "title": "VideoUpload",
-        "additionalProperties": false
-      },
-      "videos.v1.VideoView": {
-        "type": "object",
-        "properties": {
-          "video": {
-            "title": "video",
-            "$ref": "#/components/schemas/videos.v1.VideoRecord"
-          },
-          "file": {
-            "title": "file",
-            "$ref": "#/components/schemas/videos.v1.File"
-          }
-        },
-        "title": "VideoView",
-        "additionalProperties": false
+        "additionalProperties": false,
+        "description": "VideoUpload carries the upload URLs for a video and its poster. On renewal a\n URL is empty when that object has already been received."
       },
       "webhooks.v1.CreateEndpointRequest": {
         "type": "object",
