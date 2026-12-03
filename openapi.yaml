@@ -16145,7 +16145,7 @@ components:
         resolution_url:
           type: string
           examples:
-            - https://developers.rixl.com/en/home/billing/payment_invoice
+            - https://docs.rixl.com/billing/invoices
           title: resolution_url
         sort_order:
           type: integer
