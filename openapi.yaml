@@ -6557,6 +6557,15 @@ paths:
                   items:
                     $ref: '#/components/schemas/videos.v1.Chapter'
                   title: chapters
+                expected_revision:
+                  type:
+                    - string
+                    - "null"
+                  examples:
+                    - "4"
+                  title: expected_revision
+                  format: int64
+                  description: Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters.
               title: UpdateVideoChaptersRequest
               additionalProperties: false
         required: true
@@ -6607,6 +6616,15 @@ paths:
               - "12.5"
             title: start_time_sec
             format: double
+        - name: expected_revision
+          in: query
+          description: Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters.
+          schema:
+            type: string
+            examples:
+              - "4"
+            title: expected_revision
+            format: int64
       responses:
         default:
           $ref: '#/components/responses/Error'
@@ -6647,6 +6665,15 @@ paths:
             examples:
               - "12"
             title: start_time_sec
+            format: int64
+        - name: expected_revision
+          in: query
+          description: Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters.
+          schema:
+            type: string
+            examples:
+              - "4"
+            title: expected_revision
             format: int64
       responses:
         default:
@@ -16145,7 +16172,7 @@ components:
         resolution_url:
           type: string
           examples:
-            - https://docs.rixl.com/billing/invoices
+            - https://developers.rixl.com/en/home/billing/payment_invoice
           title: resolution_url
         sort_order:
           type: integer
@@ -16331,6 +16358,15 @@ components:
             - "12"
           title: start_time_sec
           format: int64
+        expected_revision:
+          type:
+            - string
+            - "null"
+          examples:
+            - "4"
+          title: expected_revision
+          format: int64
+          description: Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters.
       title: DeleteVideoChapterRequest
       additionalProperties: false
     videos.v1.DeleteVideoRequest:
@@ -16691,6 +16727,15 @@ components:
           items:
             $ref: '#/components/schemas/videos.v1.Chapter'
           title: chapters
+        expected_revision:
+          type:
+            - string
+            - "null"
+          examples:
+            - "4"
+          title: expected_revision
+          format: int64
+          description: Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters.
       title: UpdateVideoChaptersRequest
       additionalProperties: false
     videos.v1.UpdateVideoVisibilityRequest:
@@ -16830,6 +16875,13 @@ components:
           items:
             $ref: '#/components/schemas/videos.v1.Chapter'
           title: chapters
+        revision:
+          type: string
+          examples:
+            - "4"
+          title: revision
+          format: int64
+          description: Revision of the chapter list. Send it back as expected_revision on the next edit to reject the edit if someone else changed the chapters first.
       title: VideoChapters
       additionalProperties: false
     videos.v1.VideoScopeRequest:
