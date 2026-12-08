@@ -16561,6 +16561,11 @@ components:
             - "1"
           title: sort_order
           format: int32
+        essential:
+          type: boolean
+          examples:
+            - "true"
+          title: essential
       title: Topic
       additionalProperties: false
     upload.v1.BatchUploadItem:

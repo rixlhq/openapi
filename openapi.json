@@ -24018,6 +24018,13 @@
             ],
             "title": "sort_order",
             "format": "int32"
+          },
+          "essential": {
+            "type": "boolean",
+            "examples": [
+              "true"
+            ],
+            "title": "essential"
           }
         },
         "title": "Topic",
