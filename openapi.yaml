@@ -4849,6 +4849,13 @@ paths:
                     - My Image
                   title: name
                   maxLength: 64
+                size:
+                  type: string
+                  examples:
+                    - "204800"
+                  title: size
+                  format: int64
+                  description: Exact byte size of the image. When set, the upload URL only accepts a body of this length. Images are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
               title: CreateImageUploadRequest
               additionalProperties: false
         required: true
@@ -5443,6 +5450,20 @@ paths:
                     - VIDEO_QUALITY_PRO
                   title: video_quality
                   $ref: '#/components/schemas/common.v1.VideoQuality'
+                size:
+                  type: string
+                  examples:
+                    - "104857600"
+                  title: size
+                  format: int64
+                  description: Exact byte size of the video. When set, the upload URL only accepts a body of this length. Videos are limited to 5,000,000,000 bytes; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
+                poster_size:
+                  type: string
+                  examples:
+                    - "204800"
+                  title: poster_size
+                  format: int64
+                  description: Exact byte size of the poster image. When set, the poster upload URL only accepts a body of this length. Posters are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT.
               title: CreatePostUploadRequest
               additionalProperties: false
         required: true
@@ -5850,6 +5871,41 @@ paths:
         - Projects
       summary: RemoveCustomDomain
       operationId: project.v1.ProjectService.RemoveCustomDomain
+      parameters:
+        - name: org_id
+          in: path
+          required: true
+          schema:
+            type: string
+            examples:
+              - OR98234j23
+            title: org_id
+        - name: project_id
+          in: path
+          required: true
+          schema:
+            type: string
+            examples:
+              - Bq4y3QB38S
+            title: project_id
+      responses:
+        default:
+          $ref: '#/components/responses/Error'
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/project.v1.Project'
+  /organizations/{org_id}/projects/v1/{project_id}/custom-domain/verify:
+    post:
+      tags:
+        - Projects
+      summary: VerifyCustomDomain
+      description: |-
+        Checks the DNS TXT ownership record now instead of waiting for the next scheduled check.
+         A failed claim is renewed with the same token.
+      operationId: project.v1.ProjectService.VerifyCustomDomain
       parameters:
         - name: org_id
           in: path
@@ -6303,6 +6359,57 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/support.v1.ListTopicsResponse'
+  /media/v1/projects/{project_id}/uploads/batch:
+    post:
+      tags:
+        - Batch Uploads
+      summary: CreateUploadBatch
+      description: |-
+        Creates up to 100 video or image uploads in one call, for migrations from other platforms.
+         Each item is created exactly as CreateVideoUpload or CreateImageUpload would create it and
+         reports its own result, so one failed item does not fail the batch. Quota is checked once
+         for the whole batch. Send an Idempotency-Key to make retries safe.
+      operationId: upload.v1.BatchUploadService.CreateUploadBatch
+      parameters:
+        - name: project_id
+          in: path
+          required: true
+          schema:
+            type: string
+            examples:
+              - Bq4y3QB38S
+            title: project_id
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                org_id:
+                  type: string
+                  examples:
+                    - OR98234j23
+                  title: org_id
+                items:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/upload.v1.BatchUploadItem'
+                  title: items
+                  maxItems: 100
+                  minItems: 1
+              title: CreateUploadBatchRequest
+              additionalProperties: false
+        required: true
+      responses:
+        default:
+          $ref: '#/components/responses/Error'
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/upload.v1.CreateUploadBatchResponse'
   /media/v1/projects/{project_id}/videos/{video_id}/audio-tracks:
     delete:
       tags:
@@ -7080,6 +7187,20 @@ paths:
                     - VIDEO_QUALITY_PRO
                   title: video_quality
                   $ref: '#/components/schemas/common.v1.VideoQuality'
+                size:
+                  type: string
+                  examples:
+                    - "104857600"
+                  title: size
+                  format: int64
+                  description: Exact byte size of the video. When set, the upload URL only accepts a body of this length. Videos are limited to 5,000,000,000 bytes; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
+                poster_size:
+                  type: string
+                  examples:
+                    - "204800"
+                  title: poster_size
+                  format: int64
+                  description: Exact byte size of the poster image. When set, the poster upload URL only accepts a body of this length. Posters are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT.
               title: CreateVideoUploadRequest
               additionalProperties: false
         required: true
@@ -7124,6 +7245,59 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/google.protobuf.Empty'
+  /media/v1/projects/{project_id}/videos/{video_id}/poster/frame:
+    post:
+      tags:
+        - Videos
+      summary: SetVideoPosterFromFrame
+      description: |-
+        Queues a frame grab at timestamp_seconds that replaces the poster once the video
+         processor completes it. A newer request for the same video supersedes a pending one.
+      operationId: videos.v1.VideoService.SetVideoPosterFromFrame
+      parameters:
+        - name: project_id
+          in: path
+          required: true
+          schema:
+            type: string
+            examples:
+              - Bq4y3QB38S
+            title: project_id
+        - name: video_id
+          in: path
+          required: true
+          schema:
+            type: string
+            examples:
+              - FpzVPNx1cG
+            title: video_id
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                timestamp_seconds:
+                  type: number
+                  examples:
+                    - "12.5"
+                  title: timestamp_seconds
+                  minimum: 0
+                  format: double
+                  description: |
+                    double.finite = true
+              title: SetVideoPosterFromFrameRequest
+              additionalProperties: false
+        required: true
+      responses:
+        default:
+          $ref: '#/components/responses/Error'
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/videos.v1.PosterFrameRequest'
   /media/v1/projects/{project_id}/videos/{video_id}/upload/renew:
     post:
       tags:
@@ -11158,6 +11332,26 @@ components:
           title: sign_ins
       title: ListSignInsResponse
       additionalProperties: false
+    auth.v1.ListUserLabelsRequest:
+      type: object
+      properties:
+        user_ids:
+          type: array
+          items:
+            type: string
+          title: user_ids
+      title: ListUserLabelsRequest
+      additionalProperties: false
+    auth.v1.ListUserLabelsResponse:
+      type: object
+      properties:
+        labels:
+          type: array
+          items:
+            $ref: '#/components/schemas/auth.v1.UserLabel'
+          title: labels
+      title: ListUserLabelsResponse
+      additionalProperties: false
     auth.v1.ListUserPoliciesRequest:
       type: object
       properties:
@@ -12394,6 +12588,21 @@ components:
             type: string
           title: permissions
       title: UserInfo
+      additionalProperties: false
+    auth.v1.UserLabel:
+      type: object
+      properties:
+        user_id:
+          type: string
+          title: user_id
+        username:
+          type: string
+          title: username
+          description: The slug of the user's personal organization, their only unique handle.
+        name:
+          type: string
+          title: name
+      title: UserLabel
       additionalProperties: false
     auth.v1.UserOrgRequest:
       type: object
@@ -14773,6 +14982,30 @@ components:
         - type: object
           additionalProperties: true
       description: 'Any JSON value: `null`, number, string, boolean, array, or object.'
+    google.rpc.Status:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int32
+          description: The status code, which should be an enum value of google.rpc.Code.
+        message:
+          type: string
+          description: A developer-facing error message.
+        details:
+          type: array
+          items:
+            $ref: '#/components/schemas/google.protobuf.Any'
+          description: A list of messages that carry the error details.
+      description: The Status type defines a logical error model suitable for gRPC and REST APIs.
+    images.v1.CacheInvalidationState:
+      type: string
+      title: CacheInvalidationState
+      enum:
+        - CACHE_INVALIDATION_STATE_UNSPECIFIED
+        - CACHE_INVALIDATION_STATE_DONE
+        - CACHE_INVALIDATION_STATE_PENDING
+        - CACHE_INVALIDATION_STATE_FAILED
     images.v1.CreateImageUploadRequest:
       type: object
       properties:
@@ -14792,6 +15025,13 @@ components:
             - My Image
           title: name
           maxLength: 64
+        size:
+          type: string
+          examples:
+            - "204800"
+          title: size
+          format: int64
+          description: Exact byte size of the image. When set, the upload URL only accepts a body of this length. Images are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
       title: CreateImageUploadRequest
       additionalProperties: false
     images.v1.DeleteImageRequest:
@@ -14953,6 +15193,13 @@ components:
           type: string
           title: file_id
           minLength: 1
+        reason:
+          type:
+            - string
+            - "null"
+          title: reason
+          maxLength: 1024
+          description: 'Why the processor rejected the image, e.g. "SVG_REJECTED: active_element".'
       title: MarkImageFailedRequest
       additionalProperties: false
     images.v1.MarkImageProcessedRequest:
@@ -14970,6 +15217,15 @@ components:
           format: int64
       title: MarkImageProcessedRequest
       additionalProperties: false
+    images.v1.RenewImageClaimRequest:
+      type: object
+      properties:
+        file_id:
+          type: string
+          title: file_id
+          minLength: 1
+      title: RenewImageClaimRequest
+      additionalProperties: false
     images.v1.RenewImageUploadRequest:
       type: object
       properties:
@@ -14984,6 +15240,34 @@ components:
             - LmNoPqR678
           title: image_id
       title: RenewImageUploadRequest
+      additionalProperties: false
+    images.v1.ReportCacheInvalidationRequest:
+      type: object
+      properties:
+        file_id:
+          type: string
+          title: file_id
+          minLength: 1
+        url:
+          type: string
+          title: url
+          maxLength: 2048
+          minLength: 1
+        state:
+          not:
+            enum:
+              - CACHE_INVALIDATION_STATE_UNSPECIFIED
+          title: state
+          $ref: '#/components/schemas/images.v1.CacheInvalidationState'
+        attempts:
+          type: integer
+          title: attempts
+          minimum: 0
+          format: int32
+        last_error:
+          type: string
+          title: last_error
+      title: ReportCacheInvalidationRequest
       additionalProperties: false
     images.v1.TakeUnprocessedImageRequest:
       type: object
@@ -15259,6 +15543,20 @@ components:
             - VIDEO_QUALITY_PRO
           title: video_quality
           $ref: '#/components/schemas/common.v1.VideoQuality'
+        size:
+          type: string
+          examples:
+            - "104857600"
+          title: size
+          format: int64
+          description: Exact byte size of the video. When set, the upload URL only accepts a body of this length. Videos are limited to 5,000,000,000 bytes; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
+        poster_size:
+          type: string
+          examples:
+            - "204800"
+          title: poster_size
+          format: int64
+          description: Exact byte size of the poster image. When set, the poster upload URL only accepts a body of this length. Posters are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT.
       title: CreatePostUploadRequest
       additionalProperties: false
     posts.v1.DeletePostRequest:
@@ -15497,6 +15795,49 @@ components:
           $ref: '#/components/schemas/common.v1.VideoQuality'
       title: CreateProjectRequest
       additionalProperties: false
+    project.v1.CustomDomainState:
+      type: string
+      title: CustomDomainState
+      enum:
+        - CUSTOM_DOMAIN_STATE_UNSPECIFIED
+        - CUSTOM_DOMAIN_STATE_PENDING
+        - CUSTOM_DOMAIN_STATE_VERIFYING
+        - CUSTOM_DOMAIN_STATE_ACTIVE
+        - CUSTOM_DOMAIN_STATE_FAILED
+    project.v1.CustomDomainStatus:
+      type: object
+      properties:
+        state:
+          examples:
+            - CUSTOM_DOMAIN_STATE_PENDING
+          title: state
+          $ref: '#/components/schemas/project.v1.CustomDomainState'
+        txt_record_name:
+          type: string
+          examples:
+            - _rixl-challenge.docs.example.com
+          title: txt_record_name
+        txt_record_value:
+          type: string
+          examples:
+            - rixl-domain-verification=3f2a9c
+          title: txt_record_value
+        expires_at:
+          title: expires_at
+          $ref: '#/components/schemas/google.protobuf.Timestamp'
+        last_checked_at:
+          title: last_checked_at
+          $ref: '#/components/schemas/google.protobuf.Timestamp'
+        verified_at:
+          title: verified_at
+          $ref: '#/components/schemas/google.protobuf.Timestamp'
+        error:
+          type: string
+          examples:
+            - TXT record not found
+          title: error
+      title: CustomDomainStatus
+      additionalProperties: false
     project.v1.DeleteProjectRequest:
       type: object
       properties:
@@ -15610,6 +15951,10 @@ components:
             - "2026-01-15T10:30:00Z"
           title: updated_at
           $ref: '#/components/schemas/google.protobuf.Timestamp'
+        custom_domain_status:
+          title: custom_domain_status
+          description: Ownership and activation state of custom_domain; unset when no domain is configured.
+          $ref: '#/components/schemas/project.v1.CustomDomainStatus'
       title: Project
       additionalProperties: false
     project.v1.RemoveCustomDomainRequest:
@@ -15626,6 +15971,27 @@ components:
             - OR98234j23
           title: org_id
       title: RemoveCustomDomainRequest
+      additionalProperties: false
+    project.v1.ResolveCustomDomainRequest:
+      type: object
+      properties:
+        hostname:
+          type: string
+          title: hostname
+          maxLength: 253
+          minLength: 1
+      title: ResolveCustomDomainRequest
+      additionalProperties: false
+    project.v1.ResolveCustomDomainResponse:
+      type: object
+      properties:
+        project_id:
+          type: string
+          title: project_id
+        org_id:
+          type: string
+          title: org_id
+      title: ResolveCustomDomainResponse
       additionalProperties: false
     project.v1.SetCustomDomainRequest:
       type: object
@@ -15689,6 +16055,21 @@ components:
       title: UpdateVideoQualityRequest
       required:
         - video_quality
+      additionalProperties: false
+    project.v1.VerifyCustomDomainRequest:
+      type: object
+      properties:
+        project_id:
+          type: string
+          examples:
+            - Bq4y3QB38S
+          title: project_id
+        org_id:
+          type: string
+          examples:
+            - OR98234j23
+          title: org_id
+      title: VerifyCustomDomainRequest
       additionalProperties: false
     support.v1.AddTicketMessageRequest:
       type: object
@@ -16182,6 +16563,114 @@ components:
           format: int32
       title: Topic
       additionalProperties: false
+    upload.v1.BatchUploadItem:
+      type: object
+      properties:
+        kind:
+          examples:
+            - UPLOAD_KIND_VIDEO
+          title: kind
+          $ref: '#/components/schemas/upload.v1.UploadKind'
+        name:
+          type: string
+          examples:
+            - Episode 1
+          title: name
+          maxLength: 64
+        video_quality:
+          title: video_quality
+          description: Only used for videos; unset falls back to the project default.
+          $ref: '#/components/schemas/common.v1.VideoQuality'
+        client_ref:
+          type: string
+          examples:
+            - legacy-asset-1042
+          title: client_ref
+          maxLength: 128
+          description: Echoed back on the result so a client can match items to its own records.
+      title: BatchUploadItem
+      additionalProperties: false
+    upload.v1.BatchUploadResult:
+      type: object
+      not:
+        anyOf:
+          - required:
+              - video
+              - image
+          - required:
+              - video
+              - error
+          - required:
+              - image
+              - error
+      properties:
+        index:
+          type: integer
+          title: index
+          format: int32
+        client_ref:
+          type: string
+          title: client_ref
+        video:
+          title: video
+          $ref: '#/components/schemas/videos.v1.VideoUpload'
+        image:
+          title: image
+          $ref: '#/components/schemas/images.v1.ImageUpload'
+        error:
+          title: error
+          $ref: '#/components/schemas/google.rpc.Status'
+      title: BatchUploadResult
+      additionalProperties: false
+      description: At most one of `video`, `image`, `error` may be set.
+    upload.v1.CreateUploadBatchRequest:
+      type: object
+      properties:
+        project_id:
+          type: string
+          examples:
+            - Bq4y3QB38S
+          title: project_id
+        org_id:
+          type: string
+          examples:
+            - OR98234j23
+          title: org_id
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/upload.v1.BatchUploadItem'
+          title: items
+          maxItems: 100
+          minItems: 1
+      title: CreateUploadBatchRequest
+      additionalProperties: false
+    upload.v1.CreateUploadBatchResponse:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/upload.v1.BatchUploadResult'
+          title: results
+          description: One result per item, in request order.
+        succeeded:
+          type: integer
+          title: succeeded
+          format: int32
+        failed:
+          type: integer
+          title: failed
+          format: int32
+      title: CreateUploadBatchResponse
+      additionalProperties: false
+    upload.v1.UploadKind:
+      type: string
+      title: UploadKind
+      enum:
+        - UPLOAD_KIND_UNSPECIFIED
+        - UPLOAD_KIND_VIDEO
+        - UPLOAD_KIND_IMAGE
     videos.v1.AudioTrack:
       type: object
       properties:
@@ -16277,6 +16766,20 @@ components:
             - VIDEO_QUALITY_PRO
           title: video_quality
           $ref: '#/components/schemas/common.v1.VideoQuality'
+        size:
+          type: string
+          examples:
+            - "104857600"
+          title: size
+          format: int64
+          description: Exact byte size of the video. When set, the upload URL only accepts a body of this length. Videos are limited to 5,000,000,000 bytes; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
+        poster_size:
+          type: string
+          examples:
+            - "204800"
+          title: poster_size
+          format: int64
+          description: Exact byte size of the poster image. When set, the poster upload URL only accepts a body of this length. Posters are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT.
       title: CreateVideoUploadRequest
       additionalProperties: false
     videos.v1.DeleteAudioTrackRequest:
@@ -16591,6 +17094,45 @@ components:
           title: sort_direction
       title: ListVideosResponse
       additionalProperties: false
+    videos.v1.PosterFrameRequest:
+      type: object
+      properties:
+        id:
+          type: string
+          examples:
+            - PfJ0b1d2e3
+          title: id
+        video_id:
+          type: string
+          examples:
+            - FpzVPNx1cG
+          title: video_id
+        timestamp_seconds:
+          type: number
+          examples:
+            - "12.5"
+          title: timestamp_seconds
+          format: double
+        state:
+          examples:
+            - POSTER_FRAME_STATE_PENDING
+          title: state
+          $ref: '#/components/schemas/videos.v1.PosterFrameState'
+        created_at:
+          title: created_at
+          $ref: '#/components/schemas/google.protobuf.Timestamp'
+      title: PosterFrameRequest
+      additionalProperties: false
+    videos.v1.PosterFrameState:
+      type: string
+      title: PosterFrameState
+      enum:
+        - POSTER_FRAME_STATE_UNSPECIFIED
+        - POSTER_FRAME_STATE_PENDING
+        - POSTER_FRAME_STATE_RUNNING
+        - POSTER_FRAME_STATE_DONE
+        - POSTER_FRAME_STATE_FAILED
+        - POSTER_FRAME_STATE_SUPERSEDED
     videos.v1.RenewVideoUploadRequest:
       type: object
       properties:
@@ -16605,6 +17147,30 @@ components:
             - FpzVPNx1cG
           title: video_id
       title: RenewVideoUploadRequest
+      additionalProperties: false
+    videos.v1.SetVideoPosterFromFrameRequest:
+      type: object
+      properties:
+        project_id:
+          type: string
+          examples:
+            - Bq4y3QB38S
+          title: project_id
+        video_id:
+          type: string
+          examples:
+            - FpzVPNx1cG
+          title: video_id
+        timestamp_seconds:
+          type: number
+          examples:
+            - "12.5"
+          title: timestamp_seconds
+          minimum: 0
+          format: double
+          description: |
+            double.finite = true
+      title: SetVideoPosterFromFrameRequest
       additionalProperties: false
     videos.v1.Subtitle:
       type: object
@@ -16856,10 +17422,18 @@ components:
           $ref: '#/components/schemas/common.v1.Visibility'
         file:
           title: file
+          description: file.url is the HLS master; dash_url is the DASH manifest over the same segments.
           $ref: '#/components/schemas/common.v1.File'
         poster:
           title: poster
           $ref: '#/components/schemas/images.v1.Image'
+        dash_url:
+          type:
+            - string
+            - "null"
+          examples:
+            - https://videos.rixl.com/Bq4y3QB38S/FpzVPNx1cG/hls/manifest.mpd
+          title: dash_url
       title: Video
       additionalProperties: false
     videos.v1.VideoChapters:
@@ -17463,6 +18037,8 @@ tags:
     description: Upload, manage, and deliver images.
   - name: Image Conversion
     description: Resize and convert images into delivery formats.
+  - name: Batch Uploads
+    description: Create many video and image uploads in one call, for migrations from other platforms.
   - name: Webhooks
     description: Outbound webhook endpoints and signed delivery notifications.
   - name: Dashboards
@@ -17507,6 +18083,8 @@ tags:
     description: Messages exchanged on a support ticket.
   - name: Storage Webhooks
     description: Internal storage-event callbacks used to finalize uploads.
+  - name: Email Webhooks
+    description: Internal delivery-feedback callbacks from the email provider.
   - name: API Keys
     description: Create and manage API keys.
   - name: Platform Auth
@@ -17545,6 +18123,7 @@ x-tagGroups:
       - Languages
       - Images
       - Image Conversion
+      - Batch Uploads
       - Webhooks
   - name: Analytics
     tags:
@@ -17577,6 +18156,7 @@ x-tagGroups:
   - name: Platform
     tags:
       - Storage Webhooks
+      - Email Webhooks
       - API Keys
       - Platform Auth
       - Client Credentials
