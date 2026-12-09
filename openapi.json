@@ -3315,7 +3315,7 @@
     "/auth/v1/notifications/{org_id}/preferences": {
       "get": {
         "tags": [
-          "Notification Preferences"
+          "Notification preferences"
         ],
         "summary": "GetNotificationPreferences",
         "operationId": "auth.v1.NotificationPreferenceService.GetNotificationPreferences",
@@ -3356,7 +3356,7 @@
       },
       "patch": {
         "tags": [
-          "Notification Preferences"
+          "Notification preferences"
         ],
         "summary": "UpdateNotificationPreference",
         "operationId": "auth.v1.NotificationPreferenceService.UpdateNotificationPreference",
@@ -6847,6 +6847,44 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/billing.v1.StorageUsage"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/billing/v1/usage-status": {
+      "get": {
+        "tags": [
+          "Usage"
+        ],
+        "summary": "GetUsageStatus",
+        "operationId": "billing.v1.UsageService.GetUsageStatus",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "OR98234j23"
+              ],
+              "title": "org_id",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "$ref": "#/components/responses/Error"
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/billing.v1.UsageStatus"
                 }
               }
             }
@@ -19749,6 +19787,21 @@
         "title": "GetSubscriptionRequest",
         "additionalProperties": false
       },
+      "billing.v1.GetUsageStatusRequest": {
+        "type": "object",
+        "properties": {
+          "org_id": {
+            "type": "string",
+            "examples": [
+              "OR98234j23"
+            ],
+            "title": "org_id",
+            "minLength": 1
+          }
+        },
+        "title": "GetUsageStatusRequest",
+        "additionalProperties": false
+      },
       "billing.v1.HostedCheckoutSessionResponse": {
         "type": "object",
         "properties": {
@@ -21009,6 +21062,139 @@
           }
         },
         "title": "UpsertPaymentMethodRequest",
+        "additionalProperties": false
+      },
+      "billing.v1.UsageMetric": {
+        "type": "object",
+        "properties": {
+          "metric": {
+            "type": "string",
+            "examples": [
+              "storage_bytes"
+            ],
+            "title": "metric",
+            "description": "storage_bytes or api_requests."
+          },
+          "used": {
+            "type": "string",
+            "examples": [
+              "912680550"
+            ],
+            "title": "used",
+            "format": "int64"
+          },
+          "limit": {
+            "type": "string",
+            "examples": [
+              "1073741824"
+            ],
+            "title": "limit",
+            "format": "int64"
+          },
+          "percent": {
+            "type": "number",
+            "examples": [
+              "85"
+            ],
+            "title": "percent",
+            "format": "double"
+          },
+          "state": {
+            "type": "string",
+            "examples": [
+              "warning"
+            ],
+            "title": "state",
+            "description": "ok, warning, reached, unknown or unlimited. used is meaningless when unknown."
+          },
+          "as_of": {
+            "examples": [
+              "2026-01-15T10:30:00Z"
+            ],
+            "title": "as_of",
+            "$ref": "#/components/schemas/google.protobuf.Timestamp"
+          },
+          "source": {
+            "type": "string",
+            "examples": [
+              "live"
+            ],
+            "title": "source"
+          }
+        },
+        "title": "UsageMetric",
+        "additionalProperties": false
+      },
+      "billing.v1.UsageNotice": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "examples": [
+              "NO98234j23"
+            ],
+            "title": "id"
+          },
+          "kind": {
+            "type": "string",
+            "examples": [
+              "usage.warning"
+            ],
+            "title": "kind",
+            "description": "usage.warning or usage.reached."
+          },
+          "metric": {
+            "type": "string",
+            "examples": [
+              "storage_bytes"
+            ],
+            "title": "metric"
+          },
+          "created_at": {
+            "examples": [
+              "2026-01-15T10:30:00Z"
+            ],
+            "title": "created_at",
+            "$ref": "#/components/schemas/google.protobuf.Timestamp"
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "title": "actions",
+            "description": "Recovery action codes: upgrade, free_space, view_usage."
+          }
+        },
+        "title": "UsageNotice",
+        "additionalProperties": false
+      },
+      "billing.v1.UsageStatus": {
+        "type": "object",
+        "properties": {
+          "plan_name": {
+            "type": "string",
+            "examples": [
+              "Pro"
+            ],
+            "title": "plan_name"
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/billing.v1.UsageMetric"
+            },
+            "title": "metrics"
+          },
+          "notices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/billing.v1.UsageNotice"
+            },
+            "title": "notices"
+          }
+        },
+        "title": "UsageStatus",
         "additionalProperties": false
       },
       "clientauth.v1.ClientCredential": {
@@ -26034,6 +26220,10 @@
       "description": "Blog posts and subscriber broadcasts."
     },
     {
+      "name": "Notification preferences",
+      "description": "Per-organization usage and payment email preferences."
+    },
+    {
       "name": "Videos",
       "description": "Upload, manage, and deliver videos."
     },
@@ -26204,7 +26394,8 @@
         "Access Policies",
         "Custom Domains",
         "Email",
-        "Blog"
+        "Blog",
+        "Notification preferences"
       ]
     },
     {
