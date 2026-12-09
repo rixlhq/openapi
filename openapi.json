@@ -6,6 +6,127 @@
     "description": "Customer-facing REST API for the Rixl platform. Provides video and image upload, processing, delivery, and analytics with edge validation of API keys (X-API-Key) and bearer tokens (Authorization).\nThe contract for this API lives in the docs: [versioning and deprecation](https://developers.rixl.com/en/home/developer/versioning), [errors, retries and idempotency](https://developers.rixl.com/en/home/developer/error-handling) and [pagination](https://developers.rixl.com/en/home/developer/pagination)."
   },
   "paths": {
+    "/organizations/{org_id}/activity/v1": {
+      "get": {
+        "tags": [
+          "Activity"
+        ],
+        "summary": "ListActivity",
+        "operationId": "activity.v1.ActivityService.ListActivity",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "org_id",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "title": "page_size",
+              "maximum": 100,
+              "minimum": 0,
+              "format": "int32"
+            }
+          },
+          {
+            "name": "page_token",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "title": "page_token"
+            }
+          },
+          {
+            "name": "action_prefix",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "title": "action_prefix"
+            }
+          },
+          {
+            "name": "actor_type",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "title": "actor_type"
+            }
+          },
+          {
+            "name": "actor_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "title": "actor_id"
+            }
+          },
+          {
+            "name": "resource_type",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "title": "resource_type"
+            }
+          },
+          {
+            "name": "resource_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "title": "resource_id"
+            }
+          },
+          {
+            "name": "occurred_from",
+            "in": "query",
+            "description": "A point in time in RFC 3339 format, with up to nanosecond precision. Output uses UTC (`Z`); input may use an offset from UTC.",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "2023-01-15T01:30:15.01Z",
+                "2024-12-25T12:00:00Z"
+              ],
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "occurred_to",
+            "in": "query",
+            "description": "A point in time in RFC 3339 format, with up to nanosecond precision. Output uses UTC (`Z`); input may use an offset from UTC.",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "2023-01-15T01:30:15.01Z",
+                "2024-12-25T12:00:00Z"
+              ],
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "default": {
+            "$ref": "#/components/responses/Error"
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/activity.v1.ListActivityResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/analytics/v1/dashboard": {
       "get": {
         "tags": [
@@ -12110,6 +12231,142 @@
   },
   "components": {
     "schemas": {
+      "activity.v1.ActivityRecord": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "id"
+          },
+          "occurred_at": {
+            "title": "occurred_at",
+            "$ref": "#/components/schemas/google.protobuf.Timestamp"
+          },
+          "action": {
+            "type": "string",
+            "title": "action"
+          },
+          "outcome": {
+            "type": "string",
+            "title": "outcome"
+          },
+          "error_code": {
+            "type": "string",
+            "title": "error_code"
+          },
+          "actor_type": {
+            "type": "string",
+            "title": "actor_type"
+          },
+          "actor_id": {
+            "type": "string",
+            "title": "actor_id"
+          },
+          "actor_label": {
+            "type": "string",
+            "title": "actor_label"
+          },
+          "resource_type": {
+            "type": "string",
+            "title": "resource_type"
+          },
+          "resource_id": {
+            "type": "string",
+            "title": "resource_id"
+          },
+          "project_id": {
+            "type": "string",
+            "title": "project_id"
+          },
+          "request_id": {
+            "type": "string",
+            "title": "request_id"
+          },
+          "client_ip": {
+            "type": "string",
+            "title": "client_ip"
+          },
+          "user_agent": {
+            "type": "string",
+            "title": "user_agent"
+          },
+          "metadata": {
+            "title": "metadata",
+            "$ref": "#/components/schemas/google.protobuf.Struct"
+          }
+        },
+        "title": "ActivityRecord",
+        "additionalProperties": false
+      },
+      "activity.v1.ListActivityRequest": {
+        "type": "object",
+        "properties": {
+          "org_id": {
+            "type": "string",
+            "title": "org_id",
+            "minLength": 1
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "page_size",
+            "maximum": 100,
+            "minimum": 0,
+            "format": "int32"
+          },
+          "page_token": {
+            "type": "string",
+            "title": "page_token"
+          },
+          "action_prefix": {
+            "type": "string",
+            "title": "action_prefix"
+          },
+          "actor_type": {
+            "type": "string",
+            "title": "actor_type"
+          },
+          "actor_id": {
+            "type": "string",
+            "title": "actor_id"
+          },
+          "resource_type": {
+            "type": "string",
+            "title": "resource_type"
+          },
+          "resource_id": {
+            "type": "string",
+            "title": "resource_id"
+          },
+          "occurred_from": {
+            "title": "occurred_from",
+            "$ref": "#/components/schemas/google.protobuf.Timestamp"
+          },
+          "occurred_to": {
+            "title": "occurred_to",
+            "$ref": "#/components/schemas/google.protobuf.Timestamp"
+          }
+        },
+        "title": "ListActivityRequest",
+        "additionalProperties": false
+      },
+      "activity.v1.ListActivityResponse": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/activity.v1.ActivityRecord"
+            },
+            "title": "records"
+          },
+          "next_page_token": {
+            "type": "string",
+            "title": "next_page_token"
+          }
+        },
+        "title": "ListActivityResponse",
+        "additionalProperties": false
+      },
       "analytics.v1.AnalyticsEvent": {
         "type": "object",
         "not": {
@@ -26362,6 +26619,10 @@
     {
       "name": "Client Credentials",
       "description": "Server-to-server client credentials."
+    },
+    {
+      "name": "Activity",
+      "description": "Audit records of actions taken in an organization."
     }
   ],
   "servers": [
@@ -26460,7 +26721,8 @@
         "Email Webhooks",
         "API Keys",
         "Platform Auth",
-        "Client Credentials"
+        "Client Credentials",
+        "Activity"
       ]
     }
   ]
