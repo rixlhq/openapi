@@ -339,7 +339,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "50"
+              - 50
             title: page_size
             format: int32
         - name: page
@@ -347,7 +347,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "1"
+              - 1
             title: page
             format: int32
       responses:
@@ -767,7 +767,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "25"
+              - 25
             title: limit
             format: int32
         - name: range.start
@@ -856,7 +856,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "100"
+              - 100
             title: buckets
             format: int32
         - name: range.start
@@ -972,7 +972,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "25"
+              - 25
             title: limit
             format: int32
         - name: range.start
@@ -1049,7 +1049,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "25"
+              - 25
             title: limit
             format: int32
         - name: range.start
@@ -1109,7 +1109,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "25"
+              - 25
             title: limit
             format: int32
         - name: range.start
@@ -1195,7 +1195,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "25"
+              - 25
             title: limit
             maximum: 100
             minimum: 1
@@ -1207,7 +1207,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "0"
+              - 0
             title: offset
             format: int32
             default: 0
@@ -1417,7 +1417,7 @@ paths:
                     - integer
                     - "null"
                   examples:
-                    - "86400"
+                    - 86400
                   title: overlap_seconds
                   maximum: 604800
                   minimum: 300
@@ -1435,7 +1435,7 @@ paths:
                  working until the deadline, and staging again while an overlap is active fails.
                  replace_pending reissues the new secret during an active overlap without
                  moving or extending the previous secret's deadline.
-                rotate_api_key.single_mode // overlap_seconds and replace_pending are mutually exclusive
+                overlap_seconds and replace_pending are mutually exclusive
         required: true
       responses:
         default:
@@ -3702,7 +3702,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "25"
+              - 25
             title: limit
             maximum: 100
             minimum: 1
@@ -3714,7 +3714,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "0"
+              - 0
             title: offset
             format: int32
             default: 0
@@ -4236,7 +4236,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "25"
+              - 25
             title: limit
             maximum: 100
             minimum: 1
@@ -4248,7 +4248,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "0"
+              - 0
             title: offset
             format: int32
             default: 0
@@ -4326,7 +4326,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "30"
+              - 30
             title: days
             format: int32
       responses:
@@ -4403,7 +4403,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "30"
+              - 30
             title: days
             maximum: 365
             minimum: 1
@@ -4484,7 +4484,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "25"
+              - 25
             title: limit
             maximum: 100
             minimum: 1
@@ -4496,7 +4496,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "0"
+              - 0
             title: offset
             format: int32
             default: 0
@@ -4603,7 +4603,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "25"
+              - 25
             title: limit
             maximum: 100
             minimum: 1
@@ -4615,7 +4615,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "0"
+              - 0
             title: offset
             format: int32
             default: 0
@@ -4661,33 +4661,33 @@ paths:
                 allow_images:
                   type: boolean
                   examples:
-                    - "true"
+                    - true
                   title: allow_images
                 allow_videos:
                   type: boolean
                   examples:
-                    - "true"
+                    - true
                   title: allow_videos
                 has_likes:
                   type:
                     - boolean
                     - "null"
                   examples:
-                    - "true"
+                    - true
                   title: has_likes
                 has_shares:
                   type:
                     - boolean
                     - "null"
                   examples:
-                    - "true"
+                    - true
                   title: has_shares
                 has_comments:
                   type:
                     - boolean
                     - "null"
                   examples:
-                    - "true"
+                    - true
                   title: has_comments
               title: CreateFeedRequest
               additionalProperties: false
@@ -4774,27 +4774,27 @@ paths:
                 allow_images:
                   type: boolean
                   examples:
-                    - "true"
+                    - true
                   title: allow_images
                 allow_videos:
                   type: boolean
                   examples:
-                    - "true"
+                    - true
                   title: allow_videos
                 has_likes:
                   type: boolean
                   examples:
-                    - "true"
+                    - true
                   title: has_likes
                 has_shares:
                   type: boolean
                   examples:
-                    - "true"
+                    - true
                   title: has_shares
                 has_comments:
                   type: boolean
                   examples:
-                    - "true"
+                    - true
                   title: has_comments
               title: UpdateFeedRequest
               additionalProperties: false
@@ -4885,7 +4885,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "25"
+              - 25
             title: limit
             maximum: 100
             minimum: 1
@@ -4897,7 +4897,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "0"
+              - 0
             title: offset
             format: int32
             default: 0
@@ -4955,7 +4955,7 @@ paths:
                 size:
                   type: string
                   examples:
-                    - "204800"
+                    - 204800
                   title: size
                   format: int64
                   description: Exact byte size of the image. When set, the upload URL only accepts a body of this length. Images are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
@@ -5156,7 +5156,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "25"
+              - 25
             title: limit
             maximum: 100
             minimum: 1
@@ -5168,7 +5168,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "0"
+              - 0
             title: offset
             format: int32
             default: 0
@@ -5225,7 +5225,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "25"
+              - 25
             title: limit
             maximum: 100
             minimum: 1
@@ -5237,7 +5237,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "0"
+              - 0
             title: offset
             format: int32
             default: 0
@@ -5323,7 +5323,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "25"
+              - 25
             title: limit
             maximum: 100
             minimum: 1
@@ -5335,7 +5335,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "0"
+              - 0
             title: offset
             format: int32
             default: 0
@@ -5468,7 +5468,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "25"
+              - 25
             title: limit
             maximum: 100
             minimum: 1
@@ -5480,7 +5480,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "0"
+              - 0
             title: offset
             format: int32
             default: 0
@@ -5556,14 +5556,14 @@ paths:
                 size:
                   type: string
                   examples:
-                    - "104857600"
+                    - 104857600
                   title: size
                   format: int64
                   description: Exact byte size of the video. When set, the upload URL only accepts a body of this length. Videos are limited to 5,000,000,000 bytes; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
                 poster_size:
                   type: string
                   examples:
-                    - "204800"
+                    - 204800
                   title: poster_size
                   format: int64
                   description: Exact byte size of the poster image. When set, the poster upload URL only accepts a body of this length. Posters are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT.
@@ -6197,7 +6197,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "50"
+              - 50
             title: limit
             maximum: 200
             minimum: 0
@@ -6291,7 +6291,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "25"
+              - 25
             title: limit
             maximum: 100
             minimum: 1
@@ -6303,7 +6303,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "0"
+              - 0
             title: offset
             format: int32
             default: 0
@@ -6772,7 +6772,7 @@ paths:
                     - string
                     - "null"
                   examples:
-                    - "4"
+                    - 4
                   title: expected_revision
                   format: int64
                   description: Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters.
@@ -6823,7 +6823,7 @@ paths:
           schema:
             type: number
             examples:
-              - "12.5"
+              - 12.5
             title: start_time_sec
             format: double
         - name: expected_revision
@@ -6832,7 +6832,7 @@ paths:
           schema:
             type: string
             examples:
-              - "4"
+              - 4
             title: expected_revision
             format: int64
       responses:
@@ -6873,7 +6873,7 @@ paths:
           schema:
             type: string
             examples:
-              - "12"
+              - 12
             title: start_time_sec
             format: int64
         - name: expected_revision
@@ -6882,7 +6882,7 @@ paths:
           schema:
             type: string
             examples:
-              - "4"
+              - 4
             title: expected_revision
             format: int64
       responses:
@@ -7217,7 +7217,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "25"
+              - 25
             title: limit
             maximum: 100
             minimum: 1
@@ -7229,7 +7229,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "0"
+              - 0
             title: offset
             format: int32
             default: 0
@@ -7293,14 +7293,14 @@ paths:
                 size:
                   type: string
                   examples:
-                    - "104857600"
+                    - 104857600
                   title: size
                   format: int64
                   description: Exact byte size of the video. When set, the upload URL only accepts a body of this length. Videos are limited to 5,000,000,000 bytes; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
                 poster_size:
                   type: string
                   examples:
-                    - "204800"
+                    - 204800
                   title: poster_size
                   format: int64
                   description: Exact byte size of the poster image. When set, the poster upload URL only accepts a body of this length. Posters are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT.
@@ -7383,7 +7383,7 @@ paths:
                 timestamp_seconds:
                   type: number
                   examples:
-                    - "12.5"
+                    - 12.5
                   title: timestamp_seconds
                   minimum: 0
                   format: double
@@ -7527,7 +7527,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "25"
+              - 25
             title: limit
             maximum: 100
             minimum: 1
@@ -7539,7 +7539,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "0"
+              - 0
             title: offset
             format: int32
             default: 0
@@ -7750,7 +7750,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "25"
+              - 25
             title: limit
             maximum: 100
             minimum: 1
@@ -7762,7 +7762,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "0"
+              - 0
             title: offset
             format: int32
             default: 0
@@ -7899,7 +7899,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "25"
+              - 25
             title: limit
             maximum: 100
             minimum: 1
@@ -7911,7 +7911,7 @@ paths:
           schema:
             type: integer
             examples:
-              - "0"
+              - 0
             title: offset
             format: int32
             default: 0
@@ -8197,7 +8197,7 @@ components:
         limit:
           type: integer
           examples:
-            - "100"
+            - 100
           title: limit
           format: int32
       title: ChartQueryRequest
@@ -8234,7 +8234,7 @@ components:
         value:
           type: number
           examples:
-            - "1250"
+            - 1250
           title: value
           format: double
       title: ChartRow
@@ -8330,7 +8330,7 @@ components:
         count:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: count
           format: int64
       title: CountryCount
@@ -8421,13 +8421,13 @@ components:
         views:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: views
           format: int64
         unique_users:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: unique_users
           format: int64
       title: DashboardPoint
@@ -8706,7 +8706,7 @@ components:
         count:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: count
           format: int64
       title: EventCount
@@ -8785,31 +8785,31 @@ components:
         total_views:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: total_views
           format: int64
         unique_viewers:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: unique_viewers
           format: int64
         total_posts:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: total_posts
           format: int64
         avg_time_per_visit_ms:
           type: number
           examples:
-            - "0.85"
+            - 0.85
           title: avg_time_per_visit_ms
           format: double
         total_watch_time_ms:
           type: number
           examples:
-            - "0.85"
+            - 0.85
           title: total_watch_time_ms
           format: double
       title: FeedStats
@@ -8918,7 +8918,7 @@ components:
         count:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: count
           format: int64
       title: FilterOption
@@ -8939,19 +8939,19 @@ components:
         total_users:
           type: integer
           examples:
-            - "1250"
+            - 1250
           title: total_users
           format: int32
         completed_users:
           type: integer
           examples:
-            - "1250"
+            - 1250
           title: completed_users
           format: int32
         completion_rate:
           type: number
           examples:
-            - "0.85"
+            - 0.85
           title: completion_rate
           format: double
         steps:
@@ -8962,7 +8962,7 @@ components:
         average_time_hours:
           type: number
           examples:
-            - "0.85"
+            - 0.85
           title: average_time_hours
           format: double
       title: FunnelAnalytics
@@ -8978,7 +8978,7 @@ components:
         time_window:
           type: integer
           examples:
-            - "1250"
+            - 1250
           title: time_window
           format: int32
         range:
@@ -9015,19 +9015,19 @@ components:
         user_count:
           type: integer
           examples:
-            - "1250"
+            - 1250
           title: user_count
           format: int32
         conversion_rate:
           type: number
           examples:
-            - "0.85"
+            - 0.85
           title: conversion_rate
           format: double
         dropoff_rate:
           type: number
           examples:
-            - "0.85"
+            - 0.85
           title: dropoff_rate
           format: double
       title: FunnelStepResult
@@ -9084,7 +9084,7 @@ components:
         limit:
           type: integer
           examples:
-            - "50"
+            - 50
           title: limit
           format: int32
         search:
@@ -9167,13 +9167,13 @@ components:
         total_views:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: total_views
           format: int64
         unique_viewers:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: unique_viewers
           format: int64
       title: GetPostStatsResponse
@@ -9230,7 +9230,7 @@ components:
         limit:
           type: integer
           examples:
-            - "50"
+            - 50
           title: limit
           format: int32
         search:
@@ -9258,7 +9258,7 @@ components:
         limit:
           type: integer
           examples:
-            - "25"
+            - 25
           title: limit
           format: int32
         range:
@@ -9272,7 +9272,7 @@ components:
         limit:
           type: integer
           examples:
-            - "25"
+            - 25
           title: limit
           format: int32
         range:
@@ -9286,7 +9286,7 @@ components:
         limit:
           type: integer
           examples:
-            - "25"
+            - 25
           title: limit
           format: int32
         range:
@@ -9305,7 +9305,7 @@ components:
         limit:
           type: integer
           examples:
-            - "25"
+            - 25
           title: limit
           format: int32
         range:
@@ -9325,7 +9325,7 @@ components:
         buckets:
           type: integer
           examples:
-            - "100"
+            - 100
           title: buckets
           format: int32
         range:
@@ -9367,19 +9367,19 @@ components:
         start_second:
           type: integer
           examples:
-            - "42"
+            - 42
           title: start_second
           format: int32
         end_second:
           type: integer
           examples:
-            - "42"
+            - 42
           title: end_second
           format: int32
         multiplier:
           type: number
           examples:
-            - "0.85"
+            - 0.85
           title: multiplier
           format: double
       title: HotSegment
@@ -9405,38 +9405,38 @@ components:
         total_views:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: total_views
           format: int64
         unique_viewers:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: unique_viewers
           format: int64
         avg_view_duration_ms:
           type: number
           examples:
-            - "0.85"
+            - 0.85
           title: avg_view_duration_ms
           format: double
           description: Dwell time; images have no playback.
         total_view_duration_ms:
           type: number
           examples:
-            - "0.85"
+            - 0.85
           title: total_view_duration_ms
           format: double
         feed_views:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: feed_views
           format: int64
         standalone_views:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: standalone_views
           format: int64
       title: ImageStats
@@ -9477,7 +9477,7 @@ components:
         scroll_depth:
           type: number
           examples:
-            - "0.85"
+            - 0.85
           title: scroll_depth
           format: double
         search_query:
@@ -9488,13 +9488,13 @@ components:
         click_x:
           type: integer
           examples:
-            - "1250"
+            - 1250
           title: click_x
           format: int32
         click_y:
           type: integer
           examples:
-            - "1250"
+            - 1250
           title: click_y
           format: int32
         device_type:
@@ -9515,13 +9515,13 @@ components:
         page_size:
           type: integer
           examples:
-            - "50"
+            - 50
           title: page_size
           format: int32
         page:
           type: integer
           examples:
-            - "1"
+            - 1
           title: page
           format: int32
       title: ListDashboardsRequest
@@ -9581,43 +9581,43 @@ components:
         total_views:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: total_views
           format: int64
         unique_viewers:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: unique_viewers
           format: int64
         avg_watch_time_ms:
           type: number
           examples:
-            - "0.85"
+            - 0.85
           title: avg_watch_time_ms
           format: double
         total_watch_time_ms:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: total_watch_time_ms
           format: int64
         starts:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: starts
           format: int64
         completions:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: completions
           format: int64
         completion_rate:
           type: number
           examples:
-            - "0.85"
+            - 0.85
           title: completion_rate
           format: double
         views_by_page:
@@ -9640,13 +9640,13 @@ components:
         active_users:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: active_users
           format: int64
         events_per_minute:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: events_per_minute
           format: int64
         top_events:
@@ -9711,17 +9711,17 @@ components:
         cohort_size:
           type: integer
           examples:
-            - "1250"
+            - 1250
           title: cohort_size
           format: int32
         retention_data:
           type: array
           examples:
-            - "0.85"
+            - 0.85
           items:
             type: number
             examples:
-              - "0.85"
+              - 0.85
             format: double
           title: retention_data
       title: RetentionCohort
@@ -9741,7 +9741,7 @@ components:
         views:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: views
           format: int64
         has_children:
@@ -9766,7 +9766,7 @@ components:
         speed:
           type: number
           examples:
-            - "0.85"
+            - 0.85
           title: speed
           format: double
         subtitle_language:
@@ -9841,19 +9841,19 @@ components:
         timezone_offset:
           type: number
           examples:
-            - "0.85"
+            - 0.85
           title: timezone_offset
           format: double
         color_depth:
           type: number
           examples:
-            - "0.85"
+            - 0.85
           title: color_depth
           format: double
         touch_support:
           type: boolean
           examples:
-            - "true"
+            - true
           title: touch_support
         country:
           type: string
@@ -10061,17 +10061,17 @@ components:
         total_duration_ms:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: total_duration_ms
           format: int64
         data:
           type: array
           examples:
-            - "0.85"
+            - 0.85
           items:
             type: number
             examples:
-              - "0.85"
+              - 0.85
             format: double
           title: data
       title: VideoHeatmap
@@ -10087,49 +10087,49 @@ components:
         total_views:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: total_views
           format: int64
         unique_viewers:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: unique_viewers
           format: int64
         avg_watch_time_ms:
           type: number
           examples:
-            - "0.85"
+            - 0.85
           title: avg_watch_time_ms
           format: double
         total_watch_time_ms:
           type: number
           examples:
-            - "0.85"
+            - 0.85
           title: total_watch_time_ms
           format: double
         starts:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: starts
           format: int64
         watches:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: watches
           format: int64
         completions:
           type: string
           examples:
-            - "1250"
+            - 1250
           title: completions
           format: int64
         completion_rate:
           type: number
           examples:
-            - "0.85"
+            - 0.85
           title: completion_rate
           format: double
       title: VideoStats
@@ -10193,13 +10193,13 @@ components:
         width:
           type: integer
           examples:
-            - "4"
+            - 4
           title: width
           format: int32
         height:
           type: integer
           examples:
-            - "3"
+            - 3
           title: height
           format: int32
         sort_order:
@@ -10541,7 +10541,7 @@ components:
         total:
           type: string
           examples:
-            - "5"
+            - 5
           title: total
           format: int64
       title: ListApiKeysResponse
@@ -10578,7 +10578,7 @@ components:
             - integer
             - "null"
           examples:
-            - "86400"
+            - 86400
           title: overlap_seconds
           maximum: 604800
           minimum: 300
@@ -10598,7 +10598,7 @@ components:
          working until the deadline, and staging again while an overlap is active fails.
          replace_pending reissues the new secret during an active overlap without
          moving or extending the previous secret's deadline.
-        rotate_api_key.single_mode // overlap_seconds and replace_pending are mutually exclusive
+        overlap_seconds and replace_pending are mutually exclusive
     apikeys.v1.RotateApiKeyResponse:
       type: object
       properties:
@@ -12942,31 +12942,31 @@ components:
         total_bandwidth_bytes:
           type: string
           examples:
-            - "1073741824"
+            - 1073741824
           title: total_bandwidth_bytes
           format: int64
         video_bandwidth_bytes:
           type: string
           examples:
-            - "1073741824"
+            - 1073741824
           title: video_bandwidth_bytes
           format: int64
         image_bandwidth_bytes:
           type: string
           examples:
-            - "1073741824"
+            - 1073741824
           title: image_bandwidth_bytes
           format: int64
         total_requests:
           type: string
           examples:
-            - "5"
+            - 5
           title: total_requests
           format: int64
         unique_visitors:
           type: string
           examples:
-            - "5"
+            - 5
           title: unique_visitors
           format: int64
         snapshot_type:
@@ -12975,13 +12975,13 @@ components:
         video_requests:
           type: string
           examples:
-            - "5"
+            - 5
           title: video_requests
           format: int64
         image_requests:
           type: string
           examples:
-            - "5"
+            - 5
           title: image_requests
           format: int64
         data_source:
@@ -13089,7 +13089,7 @@ components:
         amount:
           type: string
           examples:
-            - "2999"
+            - 2999
           title: amount
           format: int64
           description: |
@@ -13137,7 +13137,7 @@ components:
           exclusiveMinimum: 0
           type: number
           examples:
-            - "29.99"
+            - 29.99
           title: amount
           format: double
         currency:
@@ -13154,7 +13154,7 @@ components:
         interval_count:
           type: string
           examples:
-            - "5"
+            - 5
           title: interval_count
           format: int64
         billing_address:
@@ -13406,7 +13406,7 @@ components:
             - integer
             - "null"
           examples:
-            - "30"
+            - 30
           title: days
           format: int32
       title: GetBandwidthUsageHistoryRequest
@@ -13422,7 +13422,7 @@ components:
         total:
           type: integer
           examples:
-            - "5"
+            - 5
           title: total
           format: int32
       title: GetBandwidthUsageHistoryResponse
@@ -13528,13 +13528,13 @@ components:
         interval_count:
           type: integer
           examples:
-            - "5"
+            - 5
           title: interval_count
           format: int32
         sort_order:
           type: integer
           examples:
-            - "5"
+            - 5
           title: sort_order
           format: int32
         features:
@@ -13574,7 +13574,7 @@ components:
             - integer
             - "null"
           examples:
-            - "30"
+            - 30
           title: days
           maximum: 365
           minimum: 1
@@ -13592,7 +13592,7 @@ components:
         total:
           type: integer
           examples:
-            - "5"
+            - 5
           title: total
           format: int32
       title: GetStorageUsageHistoryResponse
@@ -13667,7 +13667,7 @@ components:
         amount:
           type: number
           examples:
-            - "29.99"
+            - 29.99
           title: amount
           format: double
         currency:
@@ -13922,13 +13922,13 @@ components:
         interval_count:
           type: integer
           examples:
-            - "5"
+            - 5
           title: interval_count
           format: int32
         sort_order:
           type: integer
           examples:
-            - "5"
+            - 5
           title: sort_order
           format: int32
         features:
@@ -14033,25 +14033,25 @@ components:
         base_amount:
           type: string
           examples:
-            - "2999"
+            - 2999
           title: base_amount
           format: int64
         amount_total:
           type: string
           examples:
-            - "2999"
+            - 2999
           title: amount_total
           format: int64
         tax_amount_exclusive:
           type: string
           examples:
-            - "2999"
+            - 2999
           title: tax_amount_exclusive
           format: int64
         tax_amount_inclusive:
           type: string
           examples:
-            - "2999"
+            - 2999
           title: tax_amount_inclusive
           format: int64
         currency:
@@ -14248,19 +14248,19 @@ components:
         total_storage_bytes:
           type: string
           examples:
-            - "1073741824"
+            - 1073741824
           title: total_storage_bytes
           format: int64
         video_storage_bytes:
           type: string
           examples:
-            - "1073741824"
+            - 1073741824
           title: video_storage_bytes
           format: int64
         image_storage_bytes:
           type: string
           examples:
-            - "1073741824"
+            - 1073741824
           title: image_storage_bytes
           format: int64
         total_video_minutes:
@@ -14271,43 +14271,43 @@ components:
         total_file_count:
           type: integer
           examples:
-            - "5"
+            - 5
           title: total_file_count
           format: int32
         video_file_count:
           type: integer
           examples:
-            - "5"
+            - 5
           title: video_file_count
           format: int32
         image_file_count:
           type: integer
           examples:
-            - "5"
+            - 5
           title: image_file_count
           format: int32
         project_count:
           type: integer
           examples:
-            - "5"
+            - 5
           title: project_count
           format: int32
         max_video_count:
           type: integer
           examples:
-            - "5"
+            - 5
           title: max_video_count
           format: int32
         max_image_count:
           type: integer
           examples:
-            - "5"
+            - 5
           title: max_image_count
           format: int32
         max_project_count:
           type: integer
           examples:
-            - "5"
+            - 5
           title: max_project_count
           format: int32
         last_updated:
@@ -14467,19 +14467,19 @@ components:
         amount_total:
           type: string
           examples:
-            - "2999"
+            - 2999
           title: amount_total
           format: int64
         tax_amount_exclusive:
           type: string
           examples:
-            - "2999"
+            - 2999
           title: tax_amount_exclusive
           format: int64
         tax_amount_inclusive:
           type: string
           examples:
-            - "2999"
+            - 2999
           title: tax_amount_inclusive
           format: int64
         currency:
@@ -14495,7 +14495,7 @@ components:
         amount:
           type: string
           examples:
-            - "2999"
+            - 2999
           title: amount
           format: int64
         reference:
@@ -14591,19 +14591,19 @@ components:
         used:
           type: string
           examples:
-            - "912680550"
+            - 912680550
           title: used
           format: int64
         limit:
           type: string
           examples:
-            - "1073741824"
+            - 1073741824
           title: limit
           format: int64
         percent:
           type: number
           examples:
-            - "85"
+            - 85
           title: percent
           format: double
         state:
@@ -14849,7 +14849,7 @@ components:
             - integer
             - "null"
           examples:
-            - "60"
+            - 60
           title: ttl_minutes
           maximum: 15
           minimum: 1
@@ -14876,7 +14876,7 @@ components:
         expires_in:
           type: string
           examples:
-            - "3600"
+            - 3600
           title: expires_in
           format: int64
         expires_at:
@@ -14939,7 +14939,7 @@ components:
         size:
           type: string
           examples:
-            - "1048576"
+            - 1048576
           title: size
           format: int64
           description: |-
@@ -14986,7 +14986,7 @@ components:
         limit:
           type: integer
           examples:
-            - "25"
+            - 25
           title: limit
           maximum: 100
           minimum: 1
@@ -14996,7 +14996,7 @@ components:
         offset:
           type: integer
           examples:
-            - "0"
+            - 0
           title: offset
           format: int32
           description: Number of items to skip before collecting the result set.
@@ -15047,33 +15047,33 @@ components:
         allow_images:
           type: boolean
           examples:
-            - "true"
+            - true
           title: allow_images
         allow_videos:
           type: boolean
           examples:
-            - "true"
+            - true
           title: allow_videos
         has_likes:
           type:
             - boolean
             - "null"
           examples:
-            - "true"
+            - true
           title: has_likes
         has_shares:
           type:
             - boolean
             - "null"
           examples:
-            - "true"
+            - true
           title: has_shares
         has_comments:
           type:
             - boolean
             - "null"
           examples:
-            - "true"
+            - true
           title: has_comments
       title: CreateFeedRequest
       additionalProperties: false
@@ -15118,27 +15118,27 @@ components:
         allow_images:
           type: boolean
           examples:
-            - "true"
+            - true
           title: allow_images
         allow_videos:
           type: boolean
           examples:
-            - "true"
+            - true
           title: allow_videos
         has_likes:
           type: boolean
           examples:
-            - "true"
+            - true
           title: has_likes
         has_shares:
           type: boolean
           examples:
-            - "true"
+            - true
           title: has_shares
         has_comments:
           type: boolean
           examples:
-            - "true"
+            - true
           title: has_comments
         created_at:
           examples:
@@ -15191,7 +15191,7 @@ components:
         total:
           type: string
           examples:
-            - "42"
+            - 42
           title: total
           format: int64
       title: ListFeedsResponse
@@ -15222,27 +15222,27 @@ components:
         allow_images:
           type: boolean
           examples:
-            - "true"
+            - true
           title: allow_images
         allow_videos:
           type: boolean
           examples:
-            - "true"
+            - true
           title: allow_videos
         has_likes:
           type: boolean
           examples:
-            - "true"
+            - true
           title: has_likes
         has_shares:
           type: boolean
           examples:
-            - "true"
+            - true
           title: has_shares
         has_comments:
           type: boolean
           examples:
-            - "true"
+            - true
           title: has_comments
       title: UpdateFeedRequest
       additionalProperties: false
@@ -15341,7 +15341,7 @@ components:
         size:
           type: string
           examples:
-            - "204800"
+            - 204800
           title: size
           format: int64
           description: Exact byte size of the image. When set, the upload URL only accepts a body of this length. Images are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
@@ -15391,13 +15391,13 @@ components:
         width:
           type: integer
           examples:
-            - "1080"
+            - 1080
           title: width
           format: int32
         height:
           type: integer
           examples:
-            - "1080"
+            - 1080
           title: height
           format: int32
         thumbhash:
@@ -15408,7 +15408,7 @@ components:
         attached_to_video:
           type: boolean
           examples:
-            - "true"
+            - true
           title: attached_to_video
         file:
           title: file
@@ -15470,20 +15470,20 @@ components:
         total:
           type: string
           examples:
-            - "5"
+            - 5
           title: total
           format: int64
         offset:
           type: integer
           examples:
-            - "0"
+            - 0
           title: offset
           format: int32
           description: Number of items skipped before this page.
         limit:
           type: integer
           examples:
-            - "25"
+            - 25
           title: limit
           format: int32
           description: Maximum number of items returned.
@@ -15525,7 +15525,7 @@ components:
         size:
           type: string
           examples:
-            - "204800"
+            - 204800
           title: size
           format: int64
       title: MarkImageProcessedRequest
@@ -15616,7 +15616,7 @@ components:
         size:
           type: string
           examples:
-            - "204800"
+            - 204800
           title: size
           format: int64
         status:
@@ -15743,7 +15743,7 @@ components:
         expires_in:
           type: string
           examples:
-            - "3600"
+            - 3600
           title: expires_in
           format: int64
         expires_at:
@@ -15859,14 +15859,14 @@ components:
         size:
           type: string
           examples:
-            - "104857600"
+            - 104857600
           title: size
           format: int64
           description: Exact byte size of the video. When set, the upload URL only accepts a body of this length. Videos are limited to 5,000,000,000 bytes; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
         poster_size:
           type: string
           examples:
-            - "204800"
+            - 204800
           title: poster_size
           format: int64
           description: Exact byte size of the poster image. When set, the poster upload URL only accepts a body of this length. Posters are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT.
@@ -15960,20 +15960,20 @@ components:
         total:
           type: string
           examples:
-            - "5"
+            - 5
           title: total
           format: int64
         offset:
           type: integer
           examples:
-            - "0"
+            - 0
           title: offset
           format: int32
           description: Number of items skipped before this page.
         limit:
           type: integer
           examples:
-            - "25"
+            - 25
           title: limit
           format: int32
           description: Maximum number of items returned.
@@ -16440,7 +16440,7 @@ components:
         sort_order:
           type: integer
           examples:
-            - "2"
+            - 2
           title: sort_order
           format: int32
       title: Category
@@ -16596,7 +16596,7 @@ components:
         limit:
           type: integer
           examples:
-            - "50"
+            - 50
           title: limit
           maximum: 200
           minimum: 0
@@ -16637,20 +16637,20 @@ components:
         total:
           type: string
           examples:
-            - "3"
+            - 3
           title: total
           format: int64
         offset:
           type: integer
           examples:
-            - "0"
+            - 0
           title: offset
           format: int32
           description: Number of items skipped before this page.
         limit:
           type: integer
           examples:
-            - "25"
+            - 25
           title: limit
           format: int32
           description: Maximum number of items returned.
@@ -16871,13 +16871,13 @@ components:
         sort_order:
           type: integer
           examples:
-            - "1"
+            - 1
           title: sort_order
           format: int32
         essential:
           type: boolean
           examples:
-            - "true"
+            - true
           title: essential
       title: Topic
       additionalProperties: false
@@ -17029,7 +17029,7 @@ components:
         start_time_sec:
           type: number
           examples:
-            - "12.5"
+            - 12.5
           title: start_time_sec
           format: double
       title: Chapter
@@ -17087,14 +17087,14 @@ components:
         size:
           type: string
           examples:
-            - "104857600"
+            - 104857600
           title: size
           format: int64
           description: Exact byte size of the video. When set, the upload URL only accepts a body of this length. Videos are limited to 5,000,000,000 bytes; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
         poster_size:
           type: string
           examples:
-            - "204800"
+            - 204800
           title: poster_size
           format: int64
           description: Exact byte size of the poster image. When set, the poster upload URL only accepts a body of this length. Posters are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT.
@@ -17176,7 +17176,7 @@ components:
         start_time_sec:
           type: string
           examples:
-            - "12"
+            - 12
           title: start_time_sec
           format: int64
         expected_revision:
@@ -17184,7 +17184,7 @@ components:
             - string
             - "null"
           examples:
-            - "4"
+            - 4
           title: expected_revision
           format: int64
           description: Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters.
@@ -17383,20 +17383,20 @@ components:
         total:
           type: string
           examples:
-            - "5"
+            - 5
           title: total
           format: int64
         offset:
           type: integer
           examples:
-            - "0"
+            - 0
           title: offset
           format: int32
           description: Number of items skipped before this page.
         limit:
           type: integer
           examples:
-            - "25"
+            - 25
           title: limit
           format: int32
           description: Maximum number of items returned.
@@ -17428,7 +17428,7 @@ components:
         timestamp_seconds:
           type: number
           examples:
-            - "12.5"
+            - 12.5
           title: timestamp_seconds
           format: double
         state:
@@ -17482,7 +17482,7 @@ components:
         timestamp_seconds:
           type: number
           examples:
-            - "12.5"
+            - 12.5
           title: timestamp_seconds
           minimum: 0
           format: double
@@ -17565,7 +17565,7 @@ components:
         size:
           type: string
           examples:
-            - "104857600"
+            - 104857600
           title: size
           format: int64
       title: TrackUploadItem
@@ -17616,7 +17616,7 @@ components:
             - string
             - "null"
           examples:
-            - "4"
+            - 4
           title: expected_revision
           format: int64
           description: Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters.
@@ -17703,13 +17703,13 @@ components:
         width:
           type: integer
           examples:
-            - "1280"
+            - 1280
           title: width
           format: int32
         height:
           type: integer
           examples:
-            - "720"
+            - 720
           title: height
           format: int32
         codec:
@@ -17720,7 +17720,7 @@ components:
         bitrate:
           type: integer
           examples:
-            - "4500000"
+            - 4500000
           title: bitrate
           format: int32
         framerate:
@@ -17731,7 +17731,7 @@ components:
         hdr:
           type: boolean
           examples:
-            - "true"
+            - true
           title: hdr
         visibility:
           examples:
@@ -17770,7 +17770,7 @@ components:
         revision:
           type: string
           examples:
-            - "4"
+            - 4
           title: revision
           format: int64
           description: Revision of the chapter list. Send it back as expected_revision on the next edit to reject the edit if someone else changed the chapters first.
@@ -17924,7 +17924,7 @@ components:
         total:
           type: string
           examples:
-            - "16"
+            - 16
           title: total
           format: int64
         offset:
@@ -17960,7 +17960,7 @@ components:
         total:
           type: string
           examples:
-            - "3"
+            - 3
           title: total
           format: int64
         offset:
@@ -17996,7 +17996,7 @@ components:
         total:
           type: string
           examples:
-            - "42"
+            - 42
           title: total
           format: int64
         offset:
@@ -18130,13 +18130,13 @@ components:
         attempt:
           type: integer
           examples:
-            - "1"
+            - 1
           title: attempt
           format: int32
         replay:
           type: boolean
           examples:
-            - "false"
+            - false
           title: replay
           description: |-
             True when this delivery was triggered by ReplayEvent or SendTestEvent
@@ -18146,7 +18146,7 @@ components:
             - integer
             - "null"
           examples:
-            - "200"
+            - 200
           title: status_code
           format: int32
         error:
@@ -18157,7 +18157,7 @@ components:
         duration_ms:
           type: integer
           examples:
-            - "132"
+            - 132
           title: duration_ms
           format: int32
         created_at:
@@ -18206,7 +18206,7 @@ components:
         enabled:
           type: boolean
           examples:
-            - "true"
+            - true
           title: enabled
         disabled_reason:
           type: string
