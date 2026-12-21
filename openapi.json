@@ -24666,6 +24666,11 @@
           "label": {
             "type": "string",
             "title": "label"
+          },
+          "original": {
+            "type": "boolean",
+            "title": "original",
+            "description": "The video's own audio, which cannot be deleted."
           }
         },
         "title": "AudioTrack",
