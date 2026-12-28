@@ -22340,6 +22340,45 @@
           "CACHE_INVALIDATION_STATE_FAILED"
         ]
       },
+      "images.v1.ClaimImageVariantRequest": {
+        "type": "object",
+        "properties": {
+          "image_id": {
+            "type": "string",
+            "title": "image_id",
+            "minLength": 1
+          },
+          "preset": {
+            "type": "integer",
+            "title": "preset",
+            "format": "int32"
+          },
+          "s3_path": {
+            "type": "string",
+            "title": "s3_path",
+            "minLength": 1,
+            "description": "Key the claimant will write."
+          }
+        },
+        "title": "ClaimImageVariantRequest",
+        "additionalProperties": false
+      },
+      "images.v1.ClaimImageVariantResponse": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "title": "result",
+            "$ref": "#/components/schemas/images.v1.ImageVariantClaimResult"
+          },
+          "variant": {
+            "title": "variant",
+            "description": "Set when result is READY.",
+            "$ref": "#/components/schemas/images.v1.ImageVariantRecord"
+          }
+        },
+        "title": "ClaimImageVariantResponse",
+        "additionalProperties": false
+      },
       "images.v1.CreateImageUploadRequest": {
         "type": "object",
         "properties": {
@@ -22397,6 +22436,39 @@
           }
         },
         "title": "DeleteImageRequest",
+        "additionalProperties": false
+      },
+      "images.v1.GenerateImageVariantRequest": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "title": "project_id",
+            "minLength": 1
+          },
+          "image_id": {
+            "type": "string",
+            "title": "image_id",
+            "minLength": 1
+          },
+          "preset": {
+            "type": "integer",
+            "title": "preset",
+            "format": "int32"
+          }
+        },
+        "title": "GenerateImageVariantRequest",
+        "additionalProperties": false
+      },
+      "images.v1.GenerateImageVariantResponse": {
+        "type": "object",
+        "properties": {
+          "variant": {
+            "title": "variant",
+            "$ref": "#/components/schemas/images.v1.ImageVariantRecord"
+          }
+        },
+        "title": "GenerateImageVariantResponse",
         "additionalProperties": false
       },
       "images.v1.GetImageRequest": {
@@ -22474,9 +22546,37 @@
             ],
             "title": "visibility",
             "$ref": "#/components/schemas/common.v1.Visibility"
+          },
+          "delivery": {
+            "title": "delivery",
+            "description": "Responsive candidates, empty until the image is ready.",
+            "$ref": "#/components/schemas/images.v1.ImageDelivery"
           }
         },
         "title": "Image",
+        "additionalProperties": false
+      },
+      "images.v1.ImageDelivery": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string",
+            "examples": [
+              "1766490000"
+            ],
+            "title": "version",
+            "description": "Changes whenever the image or poster is replaced."
+          },
+          "variants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/images.v1.ImageVariant"
+            },
+            "title": "variants",
+            "description": "Ascending by width. The last candidate is the full-size image."
+          }
+        },
+        "title": "ImageDelivery",
         "additionalProperties": false
       },
       "images.v1.ImageUpload": {
@@ -22505,6 +22605,98 @@
           }
         },
         "title": "ImageUpload",
+        "additionalProperties": false
+      },
+      "images.v1.ImageVariant": {
+        "type": "object",
+        "properties": {
+          "width": {
+            "type": "integer",
+            "examples": [
+              768
+            ],
+            "title": "width",
+            "format": "int32",
+            "description": "Encoded width in pixels."
+          },
+          "height": {
+            "type": "integer",
+            "examples": [
+              576
+            ],
+            "title": "height",
+            "format": "int32"
+          },
+          "url": {
+            "type": "string",
+            "title": "url"
+          },
+          "size": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "size",
+            "format": "int64",
+            "description": "Encoded bytes, set once generated."
+          },
+          "generated": {
+            "type": "boolean",
+            "title": "generated",
+            "description": "False while the URL generates the variant on first request."
+          },
+          "preset": {
+            "type": "integer",
+            "examples": [
+              768
+            ],
+            "title": "preset",
+            "format": "int32",
+            "description": "Longest-edge preset, 0 for the full-size image."
+          }
+        },
+        "title": "ImageVariant",
+        "additionalProperties": false
+      },
+      "images.v1.ImageVariantClaimResult": {
+        "type": "string",
+        "title": "ImageVariantClaimResult",
+        "enum": [
+          "IMAGE_VARIANT_CLAIM_RESULT_UNSPECIFIED",
+          "IMAGE_VARIANT_CLAIM_RESULT_CLAIMED",
+          "IMAGE_VARIANT_CLAIM_RESULT_READY",
+          "IMAGE_VARIANT_CLAIM_RESULT_BUSY"
+        ]
+      },
+      "images.v1.ImageVariantRecord": {
+        "type": "object",
+        "properties": {
+          "preset": {
+            "type": "integer",
+            "title": "preset",
+            "format": "int32"
+          },
+          "width": {
+            "type": "integer",
+            "title": "width",
+            "format": "int32"
+          },
+          "height": {
+            "type": "integer",
+            "title": "height",
+            "format": "int32"
+          },
+          "size": {
+            "type": "string",
+            "title": "size",
+            "format": "int64"
+          },
+          "s3_path": {
+            "type": "string",
+            "title": "s3_path"
+          }
+        },
+        "title": "ImageVariantRecord",
         "additionalProperties": false
       },
       "images.v1.ListImagesRequest": {
@@ -22628,6 +22820,77 @@
         "title": "MarkImageProcessedRequest",
         "additionalProperties": false
       },
+      "images.v1.ProcessedVariant": {
+        "type": "object",
+        "properties": {
+          "preset": {
+            "type": "integer",
+            "title": "preset",
+            "format": "int32",
+            "description": "Longest edge in pixels, one of the ladder presets."
+          },
+          "width": {
+            "type": "integer",
+            "title": "width",
+            "format": "int32"
+          },
+          "height": {
+            "type": "integer",
+            "title": "height",
+            "format": "int32"
+          },
+          "size": {
+            "type": "string",
+            "title": "size",
+            "format": "int64"
+          },
+          "s3_path": {
+            "type": "string",
+            "title": "s3_path"
+          }
+        },
+        "title": "ProcessedVariant",
+        "additionalProperties": false
+      },
+      "images.v1.RecordImageVariantRequest": {
+        "type": "object",
+        "properties": {
+          "image_id": {
+            "type": "string",
+            "title": "image_id",
+            "minLength": 1
+          },
+          "variant": {
+            "title": "variant",
+            "$ref": "#/components/schemas/images.v1.ImageVariantRecord"
+          }
+        },
+        "title": "RecordImageVariantRequest",
+        "additionalProperties": false
+      },
+      "images.v1.ReleaseImageVariantRequest": {
+        "type": "object",
+        "properties": {
+          "image_id": {
+            "type": "string",
+            "title": "image_id",
+            "minLength": 1
+          },
+          "preset": {
+            "type": "integer",
+            "title": "preset",
+            "format": "int32"
+          },
+          "s3_path": {
+            "type": "string",
+            "title": "s3_path",
+            "minLength": 1,
+            "description": "Key of the claim to release."
+          }
+        },
+        "title": "ReleaseImageVariantRequest",
+        "additionalProperties": false
+      },
       "images.v1.RenewImageClaimRequest": {
         "type": "object",
         "properties": {
@@ -22696,6 +22959,79 @@
           }
         },
         "title": "ReportCacheInvalidationRequest",
+        "additionalProperties": false
+      },
+      "images.v1.ResolveImageVariantRequest": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "title": "project_id",
+            "minLength": 1
+          },
+          "image_id": {
+            "type": "string",
+            "title": "image_id",
+            "minLength": 1
+          },
+          "preset": {
+            "type": "integer",
+            "title": "preset",
+            "format": "int32"
+          }
+        },
+        "title": "ResolveImageVariantRequest",
+        "additionalProperties": false
+      },
+      "images.v1.ResolveImageVariantResponse": {
+        "type": "object",
+        "properties": {
+          "s3_path": {
+            "type": "string",
+            "title": "s3_path",
+            "description": "Key of the processed master."
+          },
+          "original_s3_path": {
+            "type": "string",
+            "title": "original_s3_path",
+            "description": "Key of the kept original, empty for images converted before originals were kept."
+          },
+          "width": {
+            "type": "integer",
+            "title": "width",
+            "format": "int32"
+          },
+          "height": {
+            "type": "integer",
+            "title": "height",
+            "format": "int32"
+          },
+          "visibility": {
+            "title": "visibility",
+            "description": "Effective visibility: a video poster follows its video.",
+            "$ref": "#/components/schemas/common.v1.Visibility"
+          },
+          "version": {
+            "type": "string",
+            "title": "version"
+          },
+          "variant": {
+            "title": "variant",
+            "description": "Set when the variant is ready.",
+            "$ref": "#/components/schemas/images.v1.ImageVariantRecord"
+          },
+          "url": {
+            "type": "string",
+            "title": "url",
+            "description": "Delivery URL to redirect to, empty while the variant still has to be generated."
+          },
+          "token_required": {
+            "type": "boolean",
+            "title": "token_required",
+            "description": "Set when delivery needs a media token rather than the literal \"public\"."
+          }
+        },
+        "title": "ResolveImageVariantResponse",
         "additionalProperties": false
       },
       "images.v1.TakeUnprocessedImageRequest": {
@@ -22835,6 +23171,22 @@
             ],
             "title": "s3_path",
             "description": "Key of the processed object. When set, the file is moved to it."
+          },
+          "variants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/images.v1.ProcessedVariant"
+            },
+            "title": "variants",
+            "description": "Downscaled copies stored beside the processed object. They replace any earlier set."
+          },
+          "original_s3_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "original_s3_path",
+            "description": "Key of the original when the processor keeps it."
           }
         },
         "title": "UpdateProcessedImageDataRequest",
