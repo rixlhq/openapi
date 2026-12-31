@@ -2290,8 +2290,7 @@
               }
             }
           }
-        },
-        "security": []
+        }
       }
     },
     "/auth/v1/blog/subscribe": {
@@ -2427,8 +2426,7 @@
               }
             }
           }
-        },
-        "security": []
+        }
       }
     },
     "/auth/v1/organizations/{org_id}/domain": {
