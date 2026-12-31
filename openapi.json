@@ -546,7 +546,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                50
+                "50"
               ],
               "title": "page_size",
               "format": "int32"
@@ -558,7 +558,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                1
+                "1"
               ],
               "title": "page",
               "format": "int32"
@@ -1206,7 +1206,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                25
+                "25"
               ],
               "title": "limit",
               "format": "int32"
@@ -1347,7 +1347,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                100
+                "100"
               ],
               "title": "buckets",
               "format": "int32"
@@ -1529,7 +1529,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                25
+                "25"
               ],
               "title": "limit",
               "format": "int32"
@@ -1650,7 +1650,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                25
+                "25"
               ],
               "title": "limit",
               "format": "int32"
@@ -1745,7 +1745,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                25
+                "25"
               ],
               "title": "limit",
               "format": "int32"
@@ -1879,7 +1879,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                25
+                "25"
               ],
               "title": "limit",
               "maximum": 100,
@@ -1895,7 +1895,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                0
+                "0"
               ],
               "title": "offset",
               "format": "int32",
@@ -2220,7 +2220,7 @@
                       "null"
                     ],
                     "examples": [
-                      86400
+                      "86400"
                     ],
                     "title": "overlap_seconds",
                     "maximum": 604800,
@@ -2236,7 +2236,7 @@
                 },
                 "title": "RotateApiKeyRequest",
                 "additionalProperties": false,
-                "description": "An empty body replaces the secret immediately and every earlier secret stops\n working. overlap_seconds stages the rotation instead: the current secret keeps\n working until the deadline, and staging again while an overlap is active fails.\n replace_pending reissues the new secret during an active overlap without\n moving or extending the previous secret's deadline.\noverlap_seconds and replace_pending are mutually exclusive\n"
+                "description": "An empty body replaces the secret immediately and every earlier secret stops\n working. overlap_seconds stages the rotation instead: the current secret keeps\n working until the deadline, and staging again while an overlap is active fails.\n replace_pending reissues the new secret during an active overlap without\n moving or extending the previous secret's deadline.\nrotate_api_key.single_mode // overlap_seconds and replace_pending are mutually exclusive\n"
               }
             }
           },
@@ -5801,7 +5801,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                25
+                "25"
               ],
               "title": "limit",
               "maximum": 100,
@@ -5817,7 +5817,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                0
+                "0"
               ],
               "title": "offset",
               "format": "int32",
@@ -6648,7 +6648,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                25
+                "25"
               ],
               "title": "limit",
               "maximum": 100,
@@ -6664,7 +6664,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                0
+                "0"
               ],
               "title": "offset",
               "format": "int32",
@@ -6788,7 +6788,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                30
+                "30"
               ],
               "title": "days",
               "format": "int32"
@@ -6911,7 +6911,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                30
+                "30"
               ],
               "title": "days",
               "maximum": 365,
@@ -7038,7 +7038,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                25
+                "25"
               ],
               "title": "limit",
               "maximum": 100,
@@ -7054,7 +7054,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                0
+                "0"
               ],
               "title": "offset",
               "format": "int32",
@@ -7222,7 +7222,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                25
+                "25"
               ],
               "title": "limit",
               "maximum": 100,
@@ -7238,7 +7238,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                0
+                "0"
               ],
               "title": "offset",
               "format": "int32",
@@ -7305,14 +7305,14 @@
                   "allow_images": {
                     "type": "boolean",
                     "examples": [
-                      true
+                      "true"
                     ],
                     "title": "allow_images"
                   },
                   "allow_videos": {
                     "type": "boolean",
                     "examples": [
-                      true
+                      "true"
                     ],
                     "title": "allow_videos"
                   },
@@ -7322,7 +7322,7 @@
                       "null"
                     ],
                     "examples": [
-                      true
+                      "true"
                     ],
                     "title": "has_likes"
                   },
@@ -7332,7 +7332,7 @@
                       "null"
                     ],
                     "examples": [
-                      true
+                      "true"
                     ],
                     "title": "has_shares"
                   },
@@ -7342,7 +7342,7 @@
                       "null"
                     ],
                     "examples": [
-                      true
+                      "true"
                     ],
                     "title": "has_comments"
                   }
@@ -7475,35 +7475,35 @@
                   "allow_images": {
                     "type": "boolean",
                     "examples": [
-                      true
+                      "true"
                     ],
                     "title": "allow_images"
                   },
                   "allow_videos": {
                     "type": "boolean",
                     "examples": [
-                      true
+                      "true"
                     ],
                     "title": "allow_videos"
                   },
                   "has_likes": {
                     "type": "boolean",
                     "examples": [
-                      true
+                      "true"
                     ],
                     "title": "has_likes"
                   },
                   "has_shares": {
                     "type": "boolean",
                     "examples": [
-                      true
+                      "true"
                     ],
                     "title": "has_shares"
                   },
                   "has_comments": {
                     "type": "boolean",
                     "examples": [
-                      true
+                      "true"
                     ],
                     "title": "has_comments"
                   }
@@ -7646,7 +7646,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                25
+                "25"
               ],
               "title": "limit",
               "maximum": 100,
@@ -7662,7 +7662,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                0
+                "0"
               ],
               "title": "offset",
               "format": "int32",
@@ -7748,7 +7748,7 @@
                   "size": {
                     "type": "string",
                     "examples": [
-                      204800
+                      "204800"
                     ],
                     "title": "size",
                     "format": "int64",
@@ -8059,7 +8059,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                25
+                "25"
               ],
               "title": "limit",
               "maximum": 100,
@@ -8075,7 +8075,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                0
+                "0"
               ],
               "title": "offset",
               "format": "int32",
@@ -8162,7 +8162,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                25
+                "25"
               ],
               "title": "limit",
               "maximum": 100,
@@ -8178,7 +8178,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                0
+                "0"
               ],
               "title": "offset",
               "format": "int32",
@@ -8306,7 +8306,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                25
+                "25"
               ],
               "title": "limit",
               "maximum": 100,
@@ -8322,7 +8322,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                0
+                "0"
               ],
               "title": "offset",
               "format": "int32",
@@ -8521,7 +8521,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                25
+                "25"
               ],
               "title": "limit",
               "maximum": 100,
@@ -8537,7 +8537,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                0
+                "0"
               ],
               "title": "offset",
               "format": "int32",
@@ -8647,7 +8647,7 @@
                   "size": {
                     "type": "string",
                     "examples": [
-                      104857600
+                      "104857600"
                     ],
                     "title": "size",
                     "format": "int64",
@@ -8656,7 +8656,7 @@
                   "poster_size": {
                     "type": "string",
                     "examples": [
-                      204800
+                      "204800"
                     ],
                     "title": "poster_size",
                     "format": "int64",
@@ -9618,7 +9618,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                50
+                "50"
               ],
               "title": "limit",
               "maximum": 200,
@@ -9765,7 +9765,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                25
+                "25"
               ],
               "title": "limit",
               "maximum": 100,
@@ -9781,7 +9781,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                0
+                "0"
               ],
               "title": "offset",
               "format": "int32",
@@ -10499,7 +10499,7 @@
                       "null"
                     ],
                     "examples": [
-                      4
+                      "4"
                     ],
                     "title": "expected_revision",
                     "format": "int64",
@@ -10578,7 +10578,7 @@
             "schema": {
               "type": "number",
               "examples": [
-                12.5
+                "12.5"
               ],
               "title": "start_time_sec",
               "format": "double"
@@ -10591,7 +10591,7 @@
             "schema": {
               "type": "string",
               "examples": [
-                4
+                "4"
               ],
               "title": "expected_revision",
               "format": "int64"
@@ -10654,7 +10654,7 @@
             "schema": {
               "type": "string",
               "examples": [
-                12
+                "12"
               ],
               "title": "start_time_sec",
               "format": "int64"
@@ -10667,7 +10667,7 @@
             "schema": {
               "type": "string",
               "examples": [
-                4
+                "4"
               ],
               "title": "expected_revision",
               "format": "int64"
@@ -11184,7 +11184,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                25
+                "25"
               ],
               "title": "limit",
               "maximum": 100,
@@ -11200,7 +11200,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                0
+                "0"
               ],
               "title": "offset",
               "format": "int32",
@@ -11296,7 +11296,7 @@
                   "size": {
                     "type": "string",
                     "examples": [
-                      104857600
+                      "104857600"
                     ],
                     "title": "size",
                     "format": "int64",
@@ -11305,7 +11305,7 @@
                   "poster_size": {
                     "type": "string",
                     "examples": [
-                      204800
+                      "204800"
                     ],
                     "title": "poster_size",
                     "format": "int64",
@@ -11429,7 +11429,7 @@
                   "timestamp_seconds": {
                     "type": "number",
                     "examples": [
-                      12.5
+                      "12.5"
                     ],
                     "title": "timestamp_seconds",
                     "minimum": 0,
@@ -11647,7 +11647,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                25
+                "25"
               ],
               "title": "limit",
               "maximum": 100,
@@ -11663,7 +11663,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                0
+                "0"
               ],
               "title": "offset",
               "format": "int32",
@@ -11969,7 +11969,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                25
+                "25"
               ],
               "title": "limit",
               "maximum": 100,
@@ -11985,7 +11985,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                0
+                "0"
               ],
               "title": "offset",
               "format": "int32",
@@ -12186,7 +12186,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                25
+                "25"
               ],
               "title": "limit",
               "maximum": 100,
@@ -12202,7 +12202,7 @@
             "schema": {
               "type": "integer",
               "examples": [
-                0
+                "0"
               ],
               "title": "offset",
               "format": "int32",
@@ -12462,18 +12462,11 @@
           },
           "event_id": {
             "type": "string",
-            "anyOf": [
-              {
-                "format": "uuid"
-              },
-              {
-                "const": ""
-              }
-            ],
             "examples": [
               "0b9f6c1e-3f2a-4c7d-9a51-2d8e4b6f7a10"
             ],
             "title": "event_id",
+            "format": "uuid",
             "description": "Client-generated UUID that identifies this event across retries. Generate it\n once when the event is created and reuse it on every attempt. Must be unique\n within a batch."
           }
         },
@@ -12642,7 +12635,7 @@
           "limit": {
             "type": "integer",
             "examples": [
-              100
+              "100"
             ],
             "title": "limit",
             "format": "int32"
@@ -12692,7 +12685,7 @@
           "value": {
             "type": "number",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "value",
             "format": "double"
@@ -12824,7 +12817,7 @@
           "count": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "count",
             "format": "int64"
@@ -12947,7 +12940,7 @@
           "views": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "views",
             "format": "int64"
@@ -12955,7 +12948,7 @@
           "unique_users": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "unique_users",
             "format": "int64"
@@ -13342,7 +13335,7 @@
           "count": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "count",
             "format": "int64"
@@ -13412,7 +13405,7 @@
           "total_views": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "total_views",
             "format": "int64"
@@ -13420,7 +13413,7 @@
           "unique_viewers": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "unique_viewers",
             "format": "int64"
@@ -13428,7 +13421,7 @@
           "total_posts": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "total_posts",
             "format": "int64"
@@ -13436,7 +13429,7 @@
           "avg_time_per_visit_ms": {
             "type": "number",
             "examples": [
-              0.85
+              "0.85"
             ],
             "title": "avg_time_per_visit_ms",
             "format": "double"
@@ -13444,7 +13437,7 @@
           "total_watch_time_ms": {
             "type": "number",
             "examples": [
-              0.85
+              "0.85"
             ],
             "title": "total_watch_time_ms",
             "format": "double"
@@ -13625,7 +13618,7 @@
           "count": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "count",
             "format": "int64"
@@ -13654,7 +13647,7 @@
           "total_users": {
             "type": "integer",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "total_users",
             "format": "int32"
@@ -13662,7 +13655,7 @@
           "completed_users": {
             "type": "integer",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "completed_users",
             "format": "int32"
@@ -13670,7 +13663,7 @@
           "completion_rate": {
             "type": "number",
             "examples": [
-              0.85
+              "0.85"
             ],
             "title": "completion_rate",
             "format": "double"
@@ -13685,7 +13678,7 @@
           "average_time_hours": {
             "type": "number",
             "examples": [
-              0.85
+              "0.85"
             ],
             "title": "average_time_hours",
             "format": "double"
@@ -13707,7 +13700,7 @@
           "time_window": {
             "type": "integer",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "time_window",
             "format": "int32"
@@ -13757,7 +13750,7 @@
           "user_count": {
             "type": "integer",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "user_count",
             "format": "int32"
@@ -13765,7 +13758,7 @@
           "conversion_rate": {
             "type": "number",
             "examples": [
-              0.85
+              "0.85"
             ],
             "title": "conversion_rate",
             "format": "double"
@@ -13773,7 +13766,7 @@
           "dropoff_rate": {
             "type": "number",
             "examples": [
-              0.85
+              "0.85"
             ],
             "title": "dropoff_rate",
             "format": "double"
@@ -13852,7 +13845,7 @@
           "limit": {
             "type": "integer",
             "examples": [
-              50
+              "50"
             ],
             "title": "limit",
             "format": "int32"
@@ -13966,7 +13959,7 @@
           "total_views": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "total_views",
             "format": "int64"
@@ -13974,7 +13967,7 @@
           "unique_viewers": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "unique_viewers",
             "format": "int64"
@@ -14049,7 +14042,7 @@
           "limit": {
             "type": "integer",
             "examples": [
-              50
+              "50"
             ],
             "title": "limit",
             "format": "int32"
@@ -14087,7 +14080,7 @@
           "limit": {
             "type": "integer",
             "examples": [
-              25
+              "25"
             ],
             "title": "limit",
             "format": "int32"
@@ -14106,7 +14099,7 @@
           "limit": {
             "type": "integer",
             "examples": [
-              25
+              "25"
             ],
             "title": "limit",
             "format": "int32"
@@ -14125,7 +14118,7 @@
           "limit": {
             "type": "integer",
             "examples": [
-              25
+              "25"
             ],
             "title": "limit",
             "format": "int32"
@@ -14151,7 +14144,7 @@
           "limit": {
             "type": "integer",
             "examples": [
-              25
+              "25"
             ],
             "title": "limit",
             "format": "int32"
@@ -14178,7 +14171,7 @@
           "buckets": {
             "type": "integer",
             "examples": [
-              100
+              "100"
             ],
             "title": "buckets",
             "format": "int32"
@@ -14236,7 +14229,7 @@
           "start_second": {
             "type": "integer",
             "examples": [
-              42
+              "42"
             ],
             "title": "start_second",
             "format": "int32"
@@ -14244,7 +14237,7 @@
           "end_second": {
             "type": "integer",
             "examples": [
-              42
+              "42"
             ],
             "title": "end_second",
             "format": "int32"
@@ -14252,7 +14245,7 @@
           "multiplier": {
             "type": "number",
             "examples": [
-              0.85
+              "0.85"
             ],
             "title": "multiplier",
             "format": "double"
@@ -14288,7 +14281,7 @@
           "total_views": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "total_views",
             "format": "int64"
@@ -14296,7 +14289,7 @@
           "unique_viewers": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "unique_viewers",
             "format": "int64"
@@ -14304,7 +14297,7 @@
           "avg_view_duration_ms": {
             "type": "number",
             "examples": [
-              0.85
+              "0.85"
             ],
             "title": "avg_view_duration_ms",
             "format": "double",
@@ -14313,7 +14306,7 @@
           "total_view_duration_ms": {
             "type": "number",
             "examples": [
-              0.85
+              "0.85"
             ],
             "title": "total_view_duration_ms",
             "format": "double"
@@ -14321,7 +14314,7 @@
           "feed_views": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "feed_views",
             "format": "int64"
@@ -14329,7 +14322,7 @@
           "standalone_views": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "standalone_views",
             "format": "int64"
@@ -14386,7 +14379,7 @@
           "scroll_depth": {
             "type": "number",
             "examples": [
-              0.85
+              "0.85"
             ],
             "title": "scroll_depth",
             "format": "double"
@@ -14401,7 +14394,7 @@
           "click_x": {
             "type": "integer",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "click_x",
             "format": "int32"
@@ -14409,7 +14402,7 @@
           "click_y": {
             "type": "integer",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "click_y",
             "format": "int32"
@@ -14438,7 +14431,7 @@
           "page_size": {
             "type": "integer",
             "examples": [
-              50
+              "50"
             ],
             "title": "page_size",
             "format": "int32"
@@ -14446,7 +14439,7 @@
           "page": {
             "type": "integer",
             "examples": [
-              1
+              "1"
             ],
             "title": "page",
             "format": "int32"
@@ -14527,7 +14520,7 @@
           "total_views": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "total_views",
             "format": "int64"
@@ -14535,7 +14528,7 @@
           "unique_viewers": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "unique_viewers",
             "format": "int64"
@@ -14543,7 +14536,7 @@
           "avg_watch_time_ms": {
             "type": "number",
             "examples": [
-              0.85
+              "0.85"
             ],
             "title": "avg_watch_time_ms",
             "format": "double"
@@ -14551,7 +14544,7 @@
           "total_watch_time_ms": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "total_watch_time_ms",
             "format": "int64"
@@ -14559,7 +14552,7 @@
           "starts": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "starts",
             "format": "int64"
@@ -14567,7 +14560,7 @@
           "completions": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "completions",
             "format": "int64"
@@ -14575,7 +14568,7 @@
           "completion_rate": {
             "type": "number",
             "examples": [
-              0.85
+              "0.85"
             ],
             "title": "completion_rate",
             "format": "double"
@@ -14606,7 +14599,7 @@
           "active_users": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "active_users",
             "format": "int64"
@@ -14614,7 +14607,7 @@
           "events_per_minute": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "events_per_minute",
             "format": "int64"
@@ -14704,7 +14697,7 @@
           "cohort_size": {
             "type": "integer",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "cohort_size",
             "format": "int32"
@@ -14712,12 +14705,12 @@
           "retention_data": {
             "type": "array",
             "examples": [
-              0.85
+              "0.85"
             ],
             "items": {
               "type": "number",
               "examples": [
-                0.85
+                "0.85"
               ],
               "format": "double"
             },
@@ -14745,7 +14738,7 @@
           "views": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "views",
             "format": "int64"
@@ -14779,7 +14772,7 @@
           "speed": {
             "type": "number",
             "examples": [
-              0.85
+              "0.85"
             ],
             "title": "speed",
             "format": "double"
@@ -14883,7 +14876,7 @@
           "timezone_offset": {
             "type": "number",
             "examples": [
-              0.85
+              "0.85"
             ],
             "title": "timezone_offset",
             "format": "double"
@@ -14891,7 +14884,7 @@
           "color_depth": {
             "type": "number",
             "examples": [
-              0.85
+              "0.85"
             ],
             "title": "color_depth",
             "format": "double"
@@ -14899,7 +14892,7 @@
           "touch_support": {
             "type": "boolean",
             "examples": [
-              true
+              "true"
             ],
             "title": "touch_support"
           },
@@ -15177,7 +15170,7 @@
           "total_duration_ms": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "total_duration_ms",
             "format": "int64"
@@ -15185,12 +15178,12 @@
           "data": {
             "type": "array",
             "examples": [
-              0.85
+              "0.85"
             ],
             "items": {
               "type": "number",
               "examples": [
-                0.85
+                "0.85"
               ],
               "format": "double"
             },
@@ -15213,7 +15206,7 @@
           "total_views": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "total_views",
             "format": "int64"
@@ -15221,7 +15214,7 @@
           "unique_viewers": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "unique_viewers",
             "format": "int64"
@@ -15229,7 +15222,7 @@
           "avg_watch_time_ms": {
             "type": "number",
             "examples": [
-              0.85
+              "0.85"
             ],
             "title": "avg_watch_time_ms",
             "format": "double"
@@ -15237,7 +15230,7 @@
           "total_watch_time_ms": {
             "type": "number",
             "examples": [
-              0.85
+              "0.85"
             ],
             "title": "total_watch_time_ms",
             "format": "double"
@@ -15245,7 +15238,7 @@
           "starts": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "starts",
             "format": "int64"
@@ -15253,7 +15246,7 @@
           "watches": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "watches",
             "format": "int64"
@@ -15261,7 +15254,7 @@
           "completions": {
             "type": "string",
             "examples": [
-              1250
+              "1250"
             ],
             "title": "completions",
             "format": "int64"
@@ -15269,7 +15262,7 @@
           "completion_rate": {
             "type": "number",
             "examples": [
-              0.85
+              "0.85"
             ],
             "title": "completion_rate",
             "format": "double"
@@ -15356,7 +15349,7 @@
           "width": {
             "type": "integer",
             "examples": [
-              4
+              "4"
             ],
             "title": "width",
             "format": "int32"
@@ -15364,7 +15357,7 @@
           "height": {
             "type": "integer",
             "examples": [
-              3
+              "3"
             ],
             "title": "height",
             "format": "int32"
@@ -15847,7 +15840,7 @@
           "total": {
             "type": "string",
             "examples": [
-              5
+              "5"
             ],
             "title": "total",
             "format": "int64"
@@ -15898,7 +15891,7 @@
               "null"
             ],
             "examples": [
-              86400
+              "86400"
             ],
             "title": "overlap_seconds",
             "maximum": 604800,
@@ -15917,7 +15910,7 @@
           "key_id"
         ],
         "additionalProperties": false,
-        "description": "An empty body replaces the secret immediately and every earlier secret stops\n working. overlap_seconds stages the rotation instead: the current secret keeps\n working until the deadline, and staging again while an overlap is active fails.\n replace_pending reissues the new secret during an active overlap without\n moving or extending the previous secret's deadline.\noverlap_seconds and replace_pending are mutually exclusive\n"
+        "description": "An empty body replaces the secret immediately and every earlier secret stops\n working. overlap_seconds stages the rotation instead: the current secret keeps\n working until the deadline, and staging again while an overlap is active fails.\n replace_pending reissues the new secret during an active overlap without\n moving or extending the previous secret's deadline.\nrotate_api_key.single_mode // overlap_seconds and replace_pending are mutually exclusive\n"
       },
       "apikeys.v1.RotateApiKeyResponse": {
         "type": "object",
@@ -19074,7 +19067,7 @@
           "total_bandwidth_bytes": {
             "type": "string",
             "examples": [
-              1073741824
+              "1073741824"
             ],
             "title": "total_bandwidth_bytes",
             "format": "int64"
@@ -19082,7 +19075,7 @@
           "video_bandwidth_bytes": {
             "type": "string",
             "examples": [
-              1073741824
+              "1073741824"
             ],
             "title": "video_bandwidth_bytes",
             "format": "int64"
@@ -19090,7 +19083,7 @@
           "image_bandwidth_bytes": {
             "type": "string",
             "examples": [
-              1073741824
+              "1073741824"
             ],
             "title": "image_bandwidth_bytes",
             "format": "int64"
@@ -19098,7 +19091,7 @@
           "total_requests": {
             "type": "string",
             "examples": [
-              5
+              "5"
             ],
             "title": "total_requests",
             "format": "int64"
@@ -19106,7 +19099,7 @@
           "unique_visitors": {
             "type": "string",
             "examples": [
-              5
+              "5"
             ],
             "title": "unique_visitors",
             "format": "int64"
@@ -19118,7 +19111,7 @@
           "video_requests": {
             "type": "string",
             "examples": [
-              5
+              "5"
             ],
             "title": "video_requests",
             "format": "int64"
@@ -19126,7 +19119,7 @@
           "image_requests": {
             "type": "string",
             "examples": [
-              5
+              "5"
             ],
             "title": "image_requests",
             "format": "int64"
@@ -19270,7 +19263,7 @@
           "amount": {
             "type": "string",
             "examples": [
-              2999
+              "2999"
             ],
             "title": "amount",
             "format": "int64",
@@ -19333,7 +19326,7 @@
             "exclusiveMinimum": 0,
             "type": "number",
             "examples": [
-              29.99
+              "29.99"
             ],
             "title": "amount",
             "format": "double"
@@ -19356,7 +19349,7 @@
           "interval_count": {
             "type": "string",
             "examples": [
-              5
+              "5"
             ],
             "title": "interval_count",
             "format": "int64"
@@ -19701,7 +19694,7 @@
               "null"
             ],
             "examples": [
-              30
+              "30"
             ],
             "title": "days",
             "format": "int32"
@@ -19723,7 +19716,7 @@
           "total": {
             "type": "integer",
             "examples": [
-              5
+              "5"
             ],
             "title": "total",
             "format": "int32"
@@ -19867,7 +19860,7 @@
           "interval_count": {
             "type": "integer",
             "examples": [
-              5
+              "5"
             ],
             "title": "interval_count",
             "format": "int32"
@@ -19875,7 +19868,7 @@
           "sort_order": {
             "type": "integer",
             "examples": [
-              5
+              "5"
             ],
             "title": "sort_order",
             "format": "int32"
@@ -19930,7 +19923,7 @@
               "null"
             ],
             "examples": [
-              30
+              "30"
             ],
             "title": "days",
             "maximum": 365,
@@ -19954,7 +19947,7 @@
           "total": {
             "type": "integer",
             "examples": [
-              5
+              "5"
             ],
             "title": "total",
             "format": "int32"
@@ -20058,7 +20051,7 @@
           "amount": {
             "type": "number",
             "examples": [
-              29.99
+              "29.99"
             ],
             "title": "amount",
             "format": "double"
@@ -20408,7 +20401,7 @@
           "interval_count": {
             "type": "integer",
             "examples": [
-              5
+              "5"
             ],
             "title": "interval_count",
             "format": "int32"
@@ -20416,7 +20409,7 @@
           "sort_order": {
             "type": "integer",
             "examples": [
-              5
+              "5"
             ],
             "title": "sort_order",
             "format": "int32"
@@ -20556,7 +20549,7 @@
           "base_amount": {
             "type": "string",
             "examples": [
-              2999
+              "2999"
             ],
             "title": "base_amount",
             "format": "int64"
@@ -20564,7 +20557,7 @@
           "amount_total": {
             "type": "string",
             "examples": [
-              2999
+              "2999"
             ],
             "title": "amount_total",
             "format": "int64"
@@ -20572,7 +20565,7 @@
           "tax_amount_exclusive": {
             "type": "string",
             "examples": [
-              2999
+              "2999"
             ],
             "title": "tax_amount_exclusive",
             "format": "int64"
@@ -20580,7 +20573,7 @@
           "tax_amount_inclusive": {
             "type": "string",
             "examples": [
-              2999
+              "2999"
             ],
             "title": "tax_amount_inclusive",
             "format": "int64"
@@ -20848,7 +20841,7 @@
           "total_storage_bytes": {
             "type": "string",
             "examples": [
-              1073741824
+              "1073741824"
             ],
             "title": "total_storage_bytes",
             "format": "int64"
@@ -20856,7 +20849,7 @@
           "video_storage_bytes": {
             "type": "string",
             "examples": [
-              1073741824
+              "1073741824"
             ],
             "title": "video_storage_bytes",
             "format": "int64"
@@ -20864,7 +20857,7 @@
           "image_storage_bytes": {
             "type": "string",
             "examples": [
-              1073741824
+              "1073741824"
             ],
             "title": "image_storage_bytes",
             "format": "int64"
@@ -20879,7 +20872,7 @@
           "total_file_count": {
             "type": "integer",
             "examples": [
-              5
+              "5"
             ],
             "title": "total_file_count",
             "format": "int32"
@@ -20887,7 +20880,7 @@
           "video_file_count": {
             "type": "integer",
             "examples": [
-              5
+              "5"
             ],
             "title": "video_file_count",
             "format": "int32"
@@ -20895,7 +20888,7 @@
           "image_file_count": {
             "type": "integer",
             "examples": [
-              5
+              "5"
             ],
             "title": "image_file_count",
             "format": "int32"
@@ -20903,7 +20896,7 @@
           "project_count": {
             "type": "integer",
             "examples": [
-              5
+              "5"
             ],
             "title": "project_count",
             "format": "int32"
@@ -20911,7 +20904,7 @@
           "max_video_count": {
             "type": "integer",
             "examples": [
-              5
+              "5"
             ],
             "title": "max_video_count",
             "format": "int32"
@@ -20919,7 +20912,7 @@
           "max_image_count": {
             "type": "integer",
             "examples": [
-              5
+              "5"
             ],
             "title": "max_image_count",
             "format": "int32"
@@ -20927,7 +20920,7 @@
           "max_project_count": {
             "type": "integer",
             "examples": [
-              5
+              "5"
             ],
             "title": "max_project_count",
             "format": "int32"
@@ -21144,7 +21137,7 @@
           "amount_total": {
             "type": "string",
             "examples": [
-              2999
+              "2999"
             ],
             "title": "amount_total",
             "format": "int64"
@@ -21152,7 +21145,7 @@
           "tax_amount_exclusive": {
             "type": "string",
             "examples": [
-              2999
+              "2999"
             ],
             "title": "tax_amount_exclusive",
             "format": "int64"
@@ -21160,7 +21153,7 @@
           "tax_amount_inclusive": {
             "type": "string",
             "examples": [
-              2999
+              "2999"
             ],
             "title": "tax_amount_inclusive",
             "format": "int64"
@@ -21182,7 +21175,7 @@
           "amount": {
             "type": "string",
             "examples": [
-              2999
+              "2999"
             ],
             "title": "amount",
             "format": "int64"
@@ -21314,7 +21307,7 @@
           "used": {
             "type": "string",
             "examples": [
-              912680550
+              "912680550"
             ],
             "title": "used",
             "format": "int64"
@@ -21322,7 +21315,7 @@
           "limit": {
             "type": "string",
             "examples": [
-              1073741824
+              "1073741824"
             ],
             "title": "limit",
             "format": "int64"
@@ -21330,7 +21323,7 @@
           "percent": {
             "type": "number",
             "examples": [
-              85
+              "85"
             ],
             "title": "percent",
             "format": "double"
@@ -21668,7 +21661,7 @@
               "null"
             ],
             "examples": [
-              60
+              "60"
             ],
             "title": "ttl_minutes",
             "maximum": 15,
@@ -21704,7 +21697,7 @@
           "expires_in": {
             "type": "string",
             "examples": [
-              3600
+              "3600"
             ],
             "title": "expires_in",
             "format": "int64"
@@ -21784,7 +21777,7 @@
           "size": {
             "type": "string",
             "examples": [
-              1048576
+              "1048576"
             ],
             "title": "size",
             "format": "int64",
@@ -21843,7 +21836,7 @@
           "limit": {
             "type": "integer",
             "examples": [
-              25
+              "25"
             ],
             "title": "limit",
             "maximum": 100,
@@ -21855,7 +21848,7 @@
           "offset": {
             "type": "integer",
             "examples": [
-              0
+              "0"
             ],
             "title": "offset",
             "format": "int32",
@@ -21922,14 +21915,14 @@
           "allow_images": {
             "type": "boolean",
             "examples": [
-              true
+              "true"
             ],
             "title": "allow_images"
           },
           "allow_videos": {
             "type": "boolean",
             "examples": [
-              true
+              "true"
             ],
             "title": "allow_videos"
           },
@@ -21939,7 +21932,7 @@
               "null"
             ],
             "examples": [
-              true
+              "true"
             ],
             "title": "has_likes"
           },
@@ -21949,7 +21942,7 @@
               "null"
             ],
             "examples": [
-              true
+              "true"
             ],
             "title": "has_shares"
           },
@@ -21959,7 +21952,7 @@
               "null"
             ],
             "examples": [
-              true
+              "true"
             ],
             "title": "has_comments"
           }
@@ -22022,35 +22015,35 @@
           "allow_images": {
             "type": "boolean",
             "examples": [
-              true
+              "true"
             ],
             "title": "allow_images"
           },
           "allow_videos": {
             "type": "boolean",
             "examples": [
-              true
+              "true"
             ],
             "title": "allow_videos"
           },
           "has_likes": {
             "type": "boolean",
             "examples": [
-              true
+              "true"
             ],
             "title": "has_likes"
           },
           "has_shares": {
             "type": "boolean",
             "examples": [
-              true
+              "true"
             ],
             "title": "has_shares"
           },
           "has_comments": {
             "type": "boolean",
             "examples": [
-              true
+              "true"
             ],
             "title": "has_comments"
           },
@@ -22124,7 +22117,7 @@
           "total": {
             "type": "string",
             "examples": [
-              42
+              "42"
             ],
             "title": "total",
             "format": "int64"
@@ -22167,35 +22160,35 @@
           "allow_images": {
             "type": "boolean",
             "examples": [
-              true
+              "true"
             ],
             "title": "allow_images"
           },
           "allow_videos": {
             "type": "boolean",
             "examples": [
-              true
+              "true"
             ],
             "title": "allow_videos"
           },
           "has_likes": {
             "type": "boolean",
             "examples": [
-              true
+              "true"
             ],
             "title": "has_likes"
           },
           "has_shares": {
             "type": "boolean",
             "examples": [
-              true
+              "true"
             ],
             "title": "has_shares"
           },
           "has_comments": {
             "type": "boolean",
             "examples": [
-              true
+              "true"
             ],
             "title": "has_comments"
           }
@@ -22405,7 +22398,7 @@
           "size": {
             "type": "string",
             "examples": [
-              204800
+              "204800"
             ],
             "title": "size",
             "format": "int64",
@@ -22507,7 +22500,7 @@
           "width": {
             "type": "integer",
             "examples": [
-              1080
+              "1080"
             ],
             "title": "width",
             "format": "int32"
@@ -22515,7 +22508,7 @@
           "height": {
             "type": "integer",
             "examples": [
-              1080
+              "1080"
             ],
             "title": "height",
             "format": "int32"
@@ -22530,7 +22523,7 @@
           "attached_to_video": {
             "type": "boolean",
             "examples": [
-              true
+              "true"
             ],
             "title": "attached_to_video"
           },
@@ -22611,7 +22604,7 @@
           "width": {
             "type": "integer",
             "examples": [
-              768
+              "768"
             ],
             "title": "width",
             "format": "int32",
@@ -22620,7 +22613,7 @@
           "height": {
             "type": "integer",
             "examples": [
-              576
+              "576"
             ],
             "title": "height",
             "format": "int32"
@@ -22646,7 +22639,7 @@
           "preset": {
             "type": "integer",
             "examples": [
-              768
+              "768"
             ],
             "title": "preset",
             "format": "int32",
@@ -22736,7 +22729,7 @@
           "total": {
             "type": "string",
             "examples": [
-              5
+              "5"
             ],
             "title": "total",
             "format": "int64"
@@ -22744,7 +22737,7 @@
           "offset": {
             "type": "integer",
             "examples": [
-              0
+              "0"
             ],
             "title": "offset",
             "format": "int32",
@@ -22753,7 +22746,7 @@
           "limit": {
             "type": "integer",
             "examples": [
-              25
+              "25"
             ],
             "title": "limit",
             "format": "int32",
@@ -22809,7 +22802,7 @@
           "size": {
             "type": "string",
             "examples": [
-              204800
+              "204800"
             ],
             "title": "size",
             "format": "int64"
@@ -23076,7 +23069,7 @@
           "size": {
             "type": "string",
             "examples": [
-              204800
+              "204800"
             ],
             "title": "size",
             "format": "int64"
@@ -23265,7 +23258,7 @@
           "expires_in": {
             "type": "string",
             "examples": [
-              3600
+              "3600"
             ],
             "title": "expires_in",
             "format": "int64"
@@ -23426,7 +23419,7 @@
           "size": {
             "type": "string",
             "examples": [
-              104857600
+              "104857600"
             ],
             "title": "size",
             "format": "int64",
@@ -23435,7 +23428,7 @@
           "poster_size": {
             "type": "string",
             "examples": [
-              204800
+              "204800"
             ],
             "title": "poster_size",
             "format": "int64",
@@ -23559,7 +23552,7 @@
           "total": {
             "type": "string",
             "examples": [
-              5
+              "5"
             ],
             "title": "total",
             "format": "int64"
@@ -23567,7 +23560,7 @@
           "offset": {
             "type": "integer",
             "examples": [
-              0
+              "0"
             ],
             "title": "offset",
             "format": "int32",
@@ -23576,7 +23569,7 @@
           "limit": {
             "type": "integer",
             "examples": [
-              25
+              "25"
             ],
             "title": "limit",
             "format": "int32",
@@ -24226,7 +24219,7 @@
           "sort_order": {
             "type": "integer",
             "examples": [
-              2
+              "2"
             ],
             "title": "sort_order",
             "format": "int32"
@@ -24440,7 +24433,7 @@
           "limit": {
             "type": "integer",
             "examples": [
-              50
+              "50"
             ],
             "title": "limit",
             "maximum": 200,
@@ -24496,7 +24489,7 @@
           "total": {
             "type": "string",
             "examples": [
-              3
+              "3"
             ],
             "title": "total",
             "format": "int64"
@@ -24504,7 +24497,7 @@
           "offset": {
             "type": "integer",
             "examples": [
-              0
+              "0"
             ],
             "title": "offset",
             "format": "int32",
@@ -24513,7 +24506,7 @@
           "limit": {
             "type": "integer",
             "examples": [
-              25
+              "25"
             ],
             "title": "limit",
             "format": "int32",
@@ -24815,7 +24808,7 @@
           "sort_order": {
             "type": "integer",
             "examples": [
-              1
+              "1"
             ],
             "title": "sort_order",
             "format": "int32"
@@ -24823,7 +24816,7 @@
           "essential": {
             "type": "boolean",
             "examples": [
-              true
+              "true"
             ],
             "title": "essential"
           }
@@ -25040,7 +25033,7 @@
           "start_time_sec": {
             "type": "number",
             "examples": [
-              12.5
+              "12.5"
             ],
             "title": "start_time_sec",
             "format": "double"
@@ -25120,7 +25113,7 @@
           "size": {
             "type": "string",
             "examples": [
-              104857600
+              "104857600"
             ],
             "title": "size",
             "format": "int64",
@@ -25129,7 +25122,7 @@
           "poster_size": {
             "type": "string",
             "examples": [
-              204800
+              "204800"
             ],
             "title": "poster_size",
             "format": "int64",
@@ -25243,7 +25236,7 @@
           "start_time_sec": {
             "type": "string",
             "examples": [
-              12
+              "12"
             ],
             "title": "start_time_sec",
             "format": "int64"
@@ -25254,7 +25247,7 @@
               "null"
             ],
             "examples": [
-              4
+              "4"
             ],
             "title": "expected_revision",
             "format": "int64",
@@ -25530,7 +25523,7 @@
           "total": {
             "type": "string",
             "examples": [
-              5
+              "5"
             ],
             "title": "total",
             "format": "int64"
@@ -25538,7 +25531,7 @@
           "offset": {
             "type": "integer",
             "examples": [
-              0
+              "0"
             ],
             "title": "offset",
             "format": "int32",
@@ -25547,7 +25540,7 @@
           "limit": {
             "type": "integer",
             "examples": [
-              25
+              "25"
             ],
             "title": "limit",
             "format": "int32",
@@ -25591,7 +25584,7 @@
           "timestamp_seconds": {
             "type": "number",
             "examples": [
-              12.5
+              "12.5"
             ],
             "title": "timestamp_seconds",
             "format": "double"
@@ -25664,7 +25657,7 @@
           "timestamp_seconds": {
             "type": "number",
             "examples": [
-              12.5
+              "12.5"
             ],
             "title": "timestamp_seconds",
             "minimum": 0,
@@ -25776,7 +25769,7 @@
           "size": {
             "type": "string",
             "examples": [
-              104857600
+              "104857600"
             ],
             "title": "size",
             "format": "int64"
@@ -25847,7 +25840,7 @@
               "null"
             ],
             "examples": [
-              4
+              "4"
             ],
             "title": "expected_revision",
             "format": "int64",
@@ -25962,7 +25955,7 @@
           "width": {
             "type": "integer",
             "examples": [
-              1280
+              "1280"
             ],
             "title": "width",
             "format": "int32"
@@ -25970,7 +25963,7 @@
           "height": {
             "type": "integer",
             "examples": [
-              720
+              "720"
             ],
             "title": "height",
             "format": "int32"
@@ -25985,7 +25978,7 @@
           "bitrate": {
             "type": "integer",
             "examples": [
-              4500000
+              "4500000"
             ],
             "title": "bitrate",
             "format": "int32"
@@ -26000,7 +25993,7 @@
           "hdr": {
             "type": "boolean",
             "examples": [
-              true
+              "true"
             ],
             "title": "hdr"
           },
@@ -26087,7 +26080,7 @@
           "revision": {
             "type": "string",
             "examples": [
-              4
+              "4"
             ],
             "title": "revision",
             "format": "int64",
@@ -26291,7 +26284,7 @@
           "total": {
             "type": "string",
             "examples": [
-              16
+              "16"
             ],
             "title": "total",
             "format": "int64"
@@ -26339,7 +26332,7 @@
           "total": {
             "type": "string",
             "examples": [
-              3
+              "3"
             ],
             "title": "total",
             "format": "int64"
@@ -26387,7 +26380,7 @@
           "total": {
             "type": "string",
             "examples": [
-              42
+              "42"
             ],
             "title": "total",
             "format": "int64"
@@ -26566,7 +26559,7 @@
           "attempt": {
             "type": "integer",
             "examples": [
-              1
+              "1"
             ],
             "title": "attempt",
             "format": "int32"
@@ -26574,7 +26567,7 @@
           "replay": {
             "type": "boolean",
             "examples": [
-              false
+              "false"
             ],
             "title": "replay",
             "description": "True when this delivery was triggered by ReplayEvent or SendTestEvent\n rather than the original subscription fan-out."
@@ -26585,7 +26578,7 @@
               "null"
             ],
             "examples": [
-              200
+              "200"
             ],
             "title": "status_code",
             "format": "int32"
@@ -26600,7 +26593,7 @@
           "duration_ms": {
             "type": "integer",
             "examples": [
-              132
+              "132"
             ],
             "title": "duration_ms",
             "format": "int32"
@@ -26671,7 +26664,7 @@
           "enabled": {
             "type": "boolean",
             "examples": [
-              true
+              "true"
             ],
             "title": "enabled"
           },
