@@ -18090,6 +18090,30 @@ components:
           examples:
             - https://videos.rixl.com/Bq4y3QB38S/FpzVPNx1cG/hls/manifest.mpd
           title: dash_url
+        output_codec:
+          type:
+            - string
+            - "null"
+          examples:
+            - h265
+          title: output_codec
+          description: width, height and codec describe the uploaded file; the output fields describe the best processed quality, set once it is ready.
+        output_width:
+          type:
+            - integer
+            - "null"
+          examples:
+            - 1920
+          title: output_width
+          format: int32
+        output_height:
+          type:
+            - integer
+            - "null"
+          examples:
+            - 1080
+          title: output_height
+          format: int32
       title: Video
       additionalProperties: false
     videos.v1.VideoChapters:
